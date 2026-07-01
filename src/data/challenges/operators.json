@@ -1,0 +1,46 @@
+[
+  {
+    "id": "operators-1",
+    "title": "Count the words away",
+    "description": "Delete the first three words in one operator command.",
+    "category": "operators",
+    "difficulty": "medium",
+    "startText": "one two three four five",
+    "endText": "four five",
+    "parKeystrokes": 3,
+    "hint": "Operators accept counts: d3w deletes three words forward."
+  },
+  {
+    "id": "operators-2",
+    "title": "Change inner word",
+    "description": "Swap out a single word for another.",
+    "category": "operators",
+    "difficulty": "medium",
+    "startText": "The cat sat on the mat",
+    "endText": "The dog sat on the mat",
+    "parKeystrokes": 7,
+    "hint": "ciw changes the word under the cursor, ignoring surrounding punctuation."
+  },
+  {
+    "id": "operators-3",
+    "title": "Change inside quotes",
+    "description": "Replace the text inside double quotes.",
+    "category": "operators",
+    "difficulty": "medium",
+    "startText": "const name = \"Alice\";",
+    "endText": "const name = \"Bob\";",
+    "parKeystrokes": 6,
+    "hint": "ci\" works even if the cursor isn't inside the quotes yet - it seeks forward on the line."
+  },
+  {
+    "id": "operators-4",
+    "title": "Change inside parens",
+    "description": "Replace the argument passed to a function call.",
+    "category": "operators",
+    "difficulty": "medium",
+    "startText": "print(hello)",
+    "endText": "print(world)",
+    "parKeystrokes": 8,
+    "hint": "ci( is a text object that targets everything between matching parentheses."
+  }
+]

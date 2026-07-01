@@ -1,0 +1,24 @@
+[
+  {
+    "id": "refactor-1",
+    "title": "Rename across the whole file",
+    "description": "Every occurrence of a variable needs the same new name - the whole file is fair game.",
+    "category": "refactor-and-rename",
+    "difficulty": "medium",
+    "startText": "let cnt = 0\nfunction increment() {\n  cnt = cnt + 1\n  return cnt\n}\nconsole.log(cnt)",
+    "endText": "let count = 0\nfunction increment() {\n  count = count + 1\n  return count\n}\nconsole.log(count)",
+    "parKeystrokes": 16,
+    "hint": ":%s/old/new/g runs a substitution across every line in the file in one shot."
+  },
+  {
+    "id": "refactor-2",
+    "title": "Rename only inside the function",
+    "description": "Two variables share a name by coincidence. Rename the ones inside the function, but leave the outer one alone.",
+    "category": "refactor-and-rename",
+    "difficulty": "hard",
+    "startText": "let cnt = 100\n\nfunction reset() {\n  let cnt = 0\n  return cnt\n}\n\nconsole.log(cnt)",
+    "endText": "let cnt = 100\n\nfunction reset() {\n  let count = 0\n  return count\n}\n\nconsole.log(cnt)",
+    "parKeystrokes": 24,
+    "hint": "A count before a search, like 2/cnt<CR>, jumps straight to the second match - handy when a blind substitute would hit too much."
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "macros-1",
+    "title": "Double the line",
+    "description": "Use a register to paste a copy of the line twice.",
+    "category": "macros-and-registers",
+    "difficulty": "medium",
+    "startText": "header",
+    "endText": "header\nheader\nheader",
+    "parKeystrokes": 4,
+    "hint": "yy yanks the line into the unnamed register; a count before p pastes it multiple times."
+  },
+  {
+    "id": "macros-2",
+    "title": "Repeat the edit",
+    "description": "Change every occurrence of a word using dot-repeat instead of retyping the command.",
+    "category": "macros-and-registers",
+    "difficulty": "hard",
+    "startText": "cat cat cat cat",
+    "endText": "dog dog dog dog",
+    "parKeystrokes": 13,
+    "hint": "After ciwdog<Esc>, use w. to repeat the last change on each following word."
+  },
+  {
+    "id": "macros-3",
+    "title": "Record a macro",
+    "description": "Prefix every line with a dash by recording a macro once and replaying it.",
+    "category": "macros-and-registers",
+    "difficulty": "hard",
+    "startText": "apple\nbanana\ncherry",
+    "endText": "- apple\n- banana\n- cherry",
+    "parKeystrokes": 12,
+    "hint": "qa records into register a. Record the edit plus a move to the next line, then replay with @a."
+  }
+]

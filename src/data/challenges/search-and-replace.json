@@ -1,0 +1,35 @@
+[
+  {
+    "id": "search-1",
+    "title": "Search and swap",
+    "description": "Jump to a word by searching for it, then change it.",
+    "category": "search-and-replace",
+    "difficulty": "medium",
+    "startText": "The quick brown fox jumps over the lazy dog",
+    "endText": "The quick brown cat jumps over the lazy dog",
+    "parKeystrokes": 11,
+    "hint": "/fox<CR> searches forward and lands the cursor on the match."
+  },
+  {
+    "id": "search-2",
+    "title": "Global substitution",
+    "description": "Replace every occurrence of a word across the whole file.",
+    "category": "search-and-replace",
+    "difficulty": "hard",
+    "startText": "foo bar\nfoo baz\nfoo qux",
+    "endText": "zap bar\nzap baz\nzap qux",
+    "parKeystrokes": 14,
+    "hint": ":%s/foo/zap/g<CR> runs a substitution across every line."
+  },
+  {
+    "id": "search-3",
+    "title": "Skip to the second match",
+    "description": "Search moves to the next match, not the first - use that to target only one occurrence.",
+    "category": "search-and-replace",
+    "difficulty": "hard",
+    "startText": "cat dog cat bird cat fish",
+    "endText": "cat dog cow bird cat fish",
+    "parKeystrokes": 11,
+    "hint": "The cursor starts on the first match, so /cat<CR> lands on the second one."
+  }
+]

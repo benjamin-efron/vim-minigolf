@@ -1,0 +1,24 @@
+[
+  {
+    "id": "template-1",
+    "title": "Complete the config file",
+    "description": "Fill in each blank with a different value - decide where to jump to and when to type.",
+    "category": "fill-the-template",
+    "difficulty": "medium",
+    "startText": "name: ___\nversion: 1.0.0\nauthor: ___\nlicense: MIT",
+    "endText": "name: vim-minigolf\nversion: 1.0.0\nauthor: Ben\nlicense: MIT",
+    "parKeystrokes": 26,
+    "hint": "$ jumps to the end of the line, landing inside the ___ placeholder so ciw can replace the whole thing."
+  },
+  {
+    "id": "template-2",
+    "title": "Reuse a typed value",
+    "description": "The same value needs to go in three spots. Type it once, then find a way to avoid retyping it.",
+    "category": "fill-the-template",
+    "difficulty": "hard",
+    "startText": "<h1>[NAME]</h1>\n<p>Welcome to [NAME]!</p>\n<footer>(c) [NAME]</footer>",
+    "endText": "<h1>VimGolf</h1>\n<p>Welcome to VimGolf!</p>\n<footer>(c) VimGolf</footer>",
+    "parKeystrokes": 38,
+    "hint": "ca] replaces a [bracketed] placeholder including the brackets. A named register like \"a survives later deletes, unlike the unnamed register - yank into it with \"ayiw and paste with \"ap or \"aP."
+  }
+]

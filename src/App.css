@@ -1,0 +1,308 @@
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header .brand {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text-h);
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.site-header nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.site-header nav a:hover {
+  color: var(--accent);
+}
+
+main {
+  flex: 1;
+}
+
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  text-align: left;
+}
+
+.page h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+.lede {
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.section-heading {
+  margin: 32px 0 2px;
+}
+
+.section-heading:first-of-type {
+  margin-top: 8px;
+}
+
+.section-subhead {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.drill-grid {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.category-card {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+.category-card:hover {
+  border-color: var(--accent-border);
+}
+
+.category-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.category-card p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.category-card-footer {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.drill-card {
+  padding: 12px 16px;
+  opacity: 0.85;
+}
+
+.drill-card h3 {
+  font-size: 15px;
+}
+
+.drill-card p {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.challenge-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.challenge-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s;
+}
+
+a.challenge-row:hover {
+  border-color: var(--accent-border);
+}
+
+.challenge-title {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.challenge-par,
+.challenge-best {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.difficulty-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+
+.difficulty-easy {
+  background: rgba(34, 197, 94, 0.15);
+  color: #16a34a;
+}
+
+.difficulty-medium {
+  background: rgba(234, 179, 8, 0.15);
+  color: #b45309;
+}
+
+.difficulty-hard {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.challenge-meta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.target-panel {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.target-label {
+  background: var(--code-bg);
+  padding: 6px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+.target-text {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 15px;
+  white-space: pre-wrap;
+  color: var(--text-h);
+}
+
+.vim-editor {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vim-editor-stats {
+  display: flex;
+  gap: 20px;
+  padding: 8px 16px;
+  background: var(--code-bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.vim-editor .cm-editor {
+  font-size: 15px;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.hint summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.challenge-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.challenge-actions button,
+.file-upload-label {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.challenge-actions button:hover,
+.file-upload-label:hover {
+  border-color: var(--accent-border);
+}
+
+.win-banner {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.win-banner h2 {
+  margin: 0 0 4px;
+}
+
+.import-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  resize: vertical;
+}
+
+.error-text {
+  color: #dc2626;
+}
+
+.success-text {
+  color: #16a34a;
+}

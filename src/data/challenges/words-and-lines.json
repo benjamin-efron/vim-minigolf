@@ -1,0 +1,46 @@
+[
+  {
+    "id": "words-1",
+    "title": "Append punctuation",
+    "description": "Add an exclamation point to the end of the line.",
+    "category": "words-and-lines",
+    "difficulty": "easy",
+    "startText": "Hello",
+    "endText": "Hello!",
+    "parKeystrokes": 2,
+    "hint": "A enters insert mode at the end of the line."
+  },
+  {
+    "id": "words-2",
+    "title": "Insert a word",
+    "description": "Add a word in the middle of the sentence.",
+    "category": "words-and-lines",
+    "difficulty": "easy",
+    "startText": "I like Vim",
+    "endText": "I really like Vim",
+    "parKeystrokes": 9,
+    "hint": "w moves to the start of 'like'; i inserts before the cursor."
+  },
+  {
+    "id": "words-3",
+    "title": "Duplicate a line",
+    "description": "Copy the line and paste it right below itself.",
+    "category": "words-and-lines",
+    "difficulty": "easy",
+    "startText": "one",
+    "endText": "one\none",
+    "parKeystrokes": 3,
+    "hint": "yy yanks the whole line; p pastes below."
+  },
+  {
+    "id": "words-4",
+    "title": "Reorder lines",
+    "description": "Swap the first two lines using a cut and paste.",
+    "category": "words-and-lines",
+    "difficulty": "medium",
+    "startText": "first\nsecond\nthird",
+    "endText": "second\nfirst\nthird",
+    "parKeystrokes": 3,
+    "hint": "dd cuts the current line and moves the cursor to what follows; p pastes below it."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "motions-1",
+    "title": "End of the line",
+    "description": "Delete the trailing character using an end-of-line motion.",
+    "category": "motions",
+    "difficulty": "easy",
+    "startText": "Reach the end..",
+    "endText": "Reach the end.",
+    "parKeystrokes": 2,
+    "hint": "$ jumps to the last character of the line."
+  },
+  {
+    "id": "motions-2",
+    "title": "Word by word",
+    "description": "Hop across words to reach the target letter, then remove it.",
+    "category": "motions",
+    "difficulty": "easy",
+    "startText": "The quick brown fox",
+    "endText": "The quick rown fox",
+    "parKeystrokes": 3,
+    "hint": "w moves forward to the start of the next word."
+  },
+  {
+    "id": "motions-3",
+    "title": "Find the dot",
+    "description": "Jump straight to a character on the line, then clear to the end.",
+    "category": "motions",
+    "difficulty": "easy",
+    "startText": "config.settings.value",
+    "endText": "config.settings",
+    "parKeystrokes": 4,
+    "hint": "f. finds the next '.'; a count like 2f. finds the second one. D deletes to end of line."
+  },
+  {
+    "id": "motions-4",
+    "title": "Top and bottom",
+    "description": "Remove the first and last lines using top/bottom-of-file motions.",
+    "category": "motions",
+    "difficulty": "easy",
+    "startText": "skip me\nkeep\nkeep\nkeep\ndelete me",
+    "endText": "keep\nkeep\nkeep",
+    "parKeystrokes": 5,
+    "hint": "The cursor already starts on line 1. G jumps to the last line of the file."
+  }
+]

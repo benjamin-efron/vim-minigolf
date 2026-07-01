@@ -1,0 +1,24 @@
+[
+  {
+    "id": "prose-1",
+    "title": "Add a heading and fix a typo",
+    "description": "A paragraph needs a heading above it, a typo fixed in the middle, and a new sentence at the end.",
+    "category": "prose-editing",
+    "difficulty": "medium",
+    "startText": "Vim is a modal text editor. It has multiple modes for diferent tasks, and mastering the motions is the fastest way to get comfortable.",
+    "endText": "# About Vim\n\nVim is a modal text editor. It has multiple modes for different tasks, and mastering the motions is the fastest way to get comfortable. Once you know the motions, learning the operators is next.",
+    "parKeystrokes": 94,
+    "hint": "O opens a new line above and leaves you in insert mode - press Enter again before Escape to leave a blank line too. G$A jumps to the very end of the file to append."
+  },
+  {
+    "id": "prose-2",
+    "title": "Turn notes into a checklist",
+    "description": "Every line needs the same checklist prefix. One line also has a typo to fix along the way.",
+    "category": "prose-editing",
+    "difficulty": "medium",
+    "startText": "buy milk\ncall mom\nfinish reprot\nwater the plants",
+    "endText": "- [ ] buy milk\n- [ ] call mom\n- [ ] finish report\n- [ ] water the plants",
+    "parKeystrokes": 29,
+    "hint": "Record a macro that adds the prefix to one line and moves to the next, then replay it with @a. Fix the typo separately with $ciw."
+  }
+]
