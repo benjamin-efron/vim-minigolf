@@ -8,7 +8,21 @@
     "startText": "name: ___\nversion: 1.0.0\nauthor: ___\nlicense: MIT",
     "endText": "name: vim-minigolf\nversion: 1.0.0\nauthor: Ben\nlicense: MIT",
     "parKeystrokes": 26,
-    "hint": "$ jumps to the end of the line, landing inside the ___ placeholder so ciw can replace the whole thing."
+    "hint": "$ jumps to the end of the line, landing inside the ___ placeholder so ciw can replace the whole thing.",
+    "techniques": [
+      {
+        "id": "eol-jump",
+        "label": "End-of-line jump ($)",
+        "pattern": "\\$",
+        "example": "$ jumps to the end of the line - handy for landing inside a trailing placeholder."
+      },
+      {
+        "id": "change-inner-word",
+        "label": "Change inner word (ciw)",
+        "pattern": "ciw",
+        "example": "ciw replaces the word under the cursor without selecting it first."
+      }
+    ]
   },
   {
     "id": "template-2",
@@ -18,7 +32,46 @@
     "difficulty": "hard",
     "startText": "<h1>[NAME]</h1>\n<p>Welcome to [NAME]!</p>\n<footer>(c) [NAME]</footer>",
     "endText": "<h1>VimGolf</h1>\n<p>Welcome to VimGolf!</p>\n<footer>(c) VimGolf</footer>",
-    "parKeystrokes": 38,
-    "hint": "ca] replaces a [bracketed] placeholder including the brackets. A named register like \"a survives later deletes, unlike the unnamed register - yank into it with \"ayiw and paste with \"ap or \"aP."
+    "parKeystrokes": 37,
+    "hint": "ca] replaces a [bracketed] placeholder including the brackets. A named register like \"a survives later deletes, unlike the unnamed register - yank into it with \"ayiw and paste with \"ap or \"aP.",
+    "techniques": [
+      {
+        "id": "text-object-bracket",
+        "label": "Bracket text object (ca] / ci])",
+        "pattern": "c[ai]\\]",
+        "example": "ca] changes a [bracketed] placeholder, brackets included."
+      },
+      {
+        "id": "named-register",
+        "label": "Named register (\"a yank/paste)",
+        "pattern": "(\"a[ypP])|(<C-r>[a-zA-Z])",
+        "example": "\"ayiw yanks into register a; \"ap pastes it back later without being clobbered by an unnamed-register delete."
+      }
+    ]
+  },
+  {
+    "id": "template-3",
+    "title": "Stand up a service config",
+    "description": "A bigger config with seven blanks. Three of them share the same value - find a way to only type it once.",
+    "category": "fill-the-template",
+    "difficulty": "hard",
+    "startText": "APP_NAME=___\nAPP_PORT=___\nAPP_OWNER=___\nLOG_LEVEL=___\nDEPLOY_NAME=___\nDEPLOY_REGION=___\nHEALTHCHECK_NAME=___",
+    "endText": "APP_NAME=vimgolf\nAPP_PORT=8080\nAPP_OWNER=Ben\nLOG_LEVEL=info\nDEPLOY_NAME=vimgolf\nDEPLOY_REGION=us-east\nHEALTHCHECK_NAME=vimgolf",
+    "parKeystrokes": 74,
+    "hint": "Type the shared value once, then yank it with \"ayiw. For every later blank, ciw to clear the ___ and <C-r>a in insert mode to paste the register without leaving insert mode.",
+    "techniques": [
+      {
+        "id": "change-inner-word",
+        "label": "Change inner word (ciw)",
+        "pattern": "ciw",
+        "example": "ciw clears a ___ placeholder in one command, ready for typing."
+      },
+      {
+        "id": "named-register",
+        "label": "Named register (\"a yank/paste)",
+        "pattern": "(\"a[ypP])|(<C-r>[a-zA-Z])",
+        "example": "\"ayiw yanks the shared value into register a; <C-r>a pastes it mid-insert on every later blank."
+      }
+    ]
   }
 ]

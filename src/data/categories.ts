@@ -23,6 +23,13 @@ export const categories: CategoryMeta[] = [
     kind: 'course',
   },
   {
+    id: 'log-diving',
+    title: 'Log Diving',
+    description:
+      'Large, realistic files where scrolling to look for something is the wrong move - search, jump, and repeat instead.',
+    kind: 'course',
+  },
+  {
     id: 'motions',
     title: 'Motions',
     description: 'Move the cursor efficiently with h j k l, word jumps, line jumps, and find.',

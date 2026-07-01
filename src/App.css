@@ -241,14 +241,35 @@ a.challenge-row:hover {
   font-size: 15px;
 }
 
-.hint {
+.hint-panel {
   margin-top: 16px;
-  font-size: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
 }
 
-.hint summary {
-  cursor: pointer;
+.hint-toggle {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
   color: var(--accent);
+  cursor: pointer;
+}
+
+.hint-toggle:hover {
+  border-color: var(--accent);
+}
+
+.hint-text {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 155%;
+  color: var(--text-h);
 }
 
 .challenge-actions {
@@ -284,6 +305,113 @@ a.challenge-row:hover {
 
 .win-banner h2 {
   margin: 0 0 4px;
+}
+
+.technique-checklist {
+  margin-top: 18px;
+}
+
+.technique-checklist h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.technique-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.technique-item {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.technique-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.technique-status {
+  font-weight: 700;
+}
+
+.technique-used {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+.technique-used .technique-status {
+  color: #16a34a;
+}
+
+.technique-missed {
+  border-color: rgba(234, 179, 8, 0.4);
+}
+
+.technique-missed .technique-status {
+  color: #b45309;
+}
+
+.technique-label {
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.technique-source {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.technique-example {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.course-report {
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+}
+
+.course-report h2 {
+  margin-bottom: 4px;
+}
+
+.course-report-summary {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.course-report-clean {
+  font-size: 15px;
+  color: var(--text-h);
+}
+
+.course-report-section {
+  margin-top: 16px;
+}
+
+.course-report-section h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  margin: 0 0 8px;
 }
 
 .import-textarea {

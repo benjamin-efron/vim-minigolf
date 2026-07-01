@@ -8,7 +8,15 @@
     "startText": "let cnt = 0\nfunction increment() {\n  cnt = cnt + 1\n  return cnt\n}\nconsole.log(cnt)",
     "endText": "let count = 0\nfunction increment() {\n  count = count + 1\n  return count\n}\nconsole.log(count)",
     "parKeystrokes": 16,
-    "hint": ":%s/old/new/g runs a substitution across every line in the file in one shot."
+    "hint": ":%s/old/new/g runs a substitution across every line in the file in one shot.",
+    "techniques": [
+      {
+        "id": "global-substitute",
+        "label": "Global substitute (:%s//g)",
+        "pattern": ":%s/",
+        "example": ":%s/cnt/count/g<CR> renames every occurrence in the file in one command."
+      }
+    ]
   },
   {
     "id": "refactor-2",
@@ -19,6 +27,51 @@
     "startText": "let cnt = 100\n\nfunction reset() {\n  let cnt = 0\n  return cnt\n}\n\nconsole.log(cnt)",
     "endText": "let cnt = 100\n\nfunction reset() {\n  let count = 0\n  return count\n}\n\nconsole.log(cnt)",
     "parKeystrokes": 24,
-    "hint": "A count before a search, like 2/cnt<CR>, jumps straight to the second match - handy when a blind substitute would hit too much."
+    "hint": "A count before a search, like 2/cnt<CR>, jumps straight to the second match - handy when a blind substitute would hit too much.",
+    "techniques": [
+      {
+        "id": "counted-search",
+        "label": "Counted search (2/pattern<CR>)",
+        "pattern": "\\d/",
+        "example": "2/cnt<CR> jumps straight to the second match instead of pressing n repeatedly."
+      },
+      {
+        "id": "change-inner-word",
+        "label": "Change inner word (ciw)",
+        "pattern": "ciw",
+        "example": "ciw swaps out the matched word for the new name."
+      }
+    ]
+  },
+  {
+    "id": "refactor-3",
+    "title": "Rename a function and a local variable",
+    "description": "A function is renamed everywhere it's used, but a parameter only needs renaming inside its own function - the outer variable with the same name has to stay put.",
+    "category": "refactor-and-rename",
+    "difficulty": "hard",
+    "startText": "function calculateTotal(items) {\n  let total = 0\n  for (const item of items) {\n    total += item.price\n  }\n  return total\n}\n\nfunction calculateTax(amount) {\n  const rate = 0.08\n  return amount * rate\n}\n\nconst items = [\n  { price: 10 },\n  { price: 20 },\n]\n\nconst total = calculateTotal(items)\nconst tax = calculateTax(total)\nconsole.log(total, tax)",
+    "endText": "function calculateTotal(list) {\n  let total = 0\n  for (const item of list) {\n    total += item.price\n  }\n  return total\n}\n\nfunction computeTax(amount) {\n  const rate = 0.08\n  return amount * rate\n}\n\nconst items = [\n  { price: 10 },\n  { price: 20 },\n]\n\nconst total = calculateTotal(items)\nconst tax = computeTax(total)\nconsole.log(total, tax)",
+    "parKeystrokes": 53,
+    "hint": ":%s/calculateTax/computeTax/g renames the function everywhere - it's unique enough that a blind substitute is safe. For the items -> list rename, search to the parameter, ciw it, then n to the next in-function occurrence and ciw again - stop before n reaches the outer, unrelated items.",
+    "techniques": [
+      {
+        "id": "global-substitute",
+        "label": "Global substitute (:%s//g)",
+        "pattern": ":%s/",
+        "example": ":%s/calculateTax/computeTax/g<CR> renames the function in both places it's unique enough to appear."
+      },
+      {
+        "id": "search-jump",
+        "label": "Search + repeat (/pattern<CR>, n)",
+        "pattern": "/[^<]+<CR>[\\s\\S]*?n",
+        "example": "/items<CR>ciwlist<Esc> fixes the first match, n jumps to the next one so you can stop before an unrelated match."
+      },
+      {
+        "id": "change-inner-word",
+        "label": "Change inner word (ciw)",
+        "pattern": "ciw",
+        "example": "ciw replaces just the matched identifier, leaving the rest of the line untouched."
+      }
+    ]
   }
 ]

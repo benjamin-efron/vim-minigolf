@@ -3,7 +3,16 @@ import { Link, useParams, useNavigate } from 'react-router-dom'
 import { categories } from '../data/categories'
 import { getChallenge, getChallengesByCategory } from '../data/challenges'
 import { recordScore, getBestScore } from '../data/progress'
+import { evaluateTechniques, findInefficiencies, type Inefficiency, type TechniqueResult } from '../data/analysis'
+import { recordAnalysis } from '../data/techniqueResults'
 import VimEditor, { type EditorStats } from '../components/VimEditor'
+import CourseReport from '../components/CourseReport'
+
+interface WinResult {
+  keystrokes: number
+  techniques: TechniqueResult[]
+  inefficiencies: Inefficiency[]
+}
 
 export default function ChallengePage() {
   const { challengeId } = useParams<{ challengeId: string }>()
@@ -11,7 +20,8 @@ export default function ChallengePage() {
   const challenge = challengeId ? getChallenge(challengeId) : undefined
 
   const [attempt, setAttempt] = useState(0)
-  const [winStats, setWinStats] = useState<EditorStats | null>(null)
+  const [winResult, setWinResult] = useState<WinResult | null>(null)
+  const [showHint, setShowHint] = useState(false)
   const [best, setBest] = useState(() => (challenge ? getBestScore(challenge.id) : undefined))
 
   const siblings = useMemo(
@@ -33,15 +43,24 @@ export default function ChallengePage() {
     const idx = siblings.findIndex((c) => c.id === challenge.id)
     return idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined
   })()
+  const isLastInCourse = !nextChallenge && category?.kind === 'course'
 
   function handleWin(stats: EditorStats) {
-    setWinStats(stats)
-    const updatedBest = recordScore(challenge!.id, stats)
+    const techniques = evaluateTechniques(challenge!, stats.log)
+    const inefficiencies = findInefficiencies(stats.log)
+    setWinResult({ keystrokes: stats.keystrokes, techniques, inefficiencies })
+    const updatedBest = recordScore(challenge!.id, { keystrokes: stats.keystrokes })
     setBest(updatedBest)
+    recordAnalysis(challenge!.id, {
+      keystrokes: stats.keystrokes,
+      parKeystrokes: challenge!.parKeystrokes,
+      techniques,
+      inefficiencies,
+    })
   }
 
   function handleReset() {
-    setWinStats(null)
+    setWinResult(null)
     setAttempt((a) => a + 1)
   }
 
@@ -73,10 +92,12 @@ export default function ChallengePage() {
       />
 
       {challenge.hint && (
-        <details className="hint">
-          <summary>Hint</summary>
-          <p>{challenge.hint}</p>
-        </details>
+        <div className="hint-panel">
+          <button type="button" className="hint-toggle" onClick={() => setShowHint((s) => !s)}>
+            {showHint ? 'Hide hint' : 'Show hint'}
+          </button>
+          {showHint && <p className="hint-text">{challenge.hint}</p>}
+        </div>
       )}
 
       <div className="challenge-actions">
@@ -90,18 +111,57 @@ export default function ChallengePage() {
         )}
       </div>
 
-      {winStats && (
+      {winResult && (
         <div className="win-banner">
           <h2>Nice work!</h2>
           <p>
-            {winStats.keystrokes} keystrokes
+            {winResult.keystrokes} keystrokes
             {' - '}
-            {winStats.keystrokes <= challenge.parKeystrokes
+            {winResult.keystrokes <= challenge.parKeystrokes
               ? 'at or under par!'
-              : `${winStats.keystrokes - challenge.parKeystrokes} over par`}
+              : `${winResult.keystrokes - challenge.parKeystrokes} over par`}
           </p>
+
+          {winResult.techniques.length > 0 && (
+            <div className="technique-checklist">
+              <h3>Technique check</h3>
+              <ul className="technique-list">
+                {winResult.techniques.map((t) => (
+                  <li
+                    key={t.id}
+                    className={`technique-item ${t.used ? 'technique-used' : 'technique-missed'}`}
+                  >
+                    <div className="technique-item-head">
+                      <span className="technique-status">{t.used ? '✓' : '⚠'}</span>
+                      <span className="technique-label">{t.label}</span>
+                    </div>
+                    {!t.used && <p className="technique-example">{t.example}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {winResult.inefficiencies.length > 0 && (
+            <div className="technique-checklist">
+              <h3>Worth tightening up</h3>
+              <ul className="technique-list">
+                {winResult.inefficiencies.map((ineff) => (
+                  <li key={ineff.id} className="technique-item technique-missed">
+                    <div className="technique-item-head">
+                      <span className="technique-status">{'⚠'}</span>
+                      <span className="technique-label">{ineff.message}</span>
+                    </div>
+                    <p className="technique-example">{ineff.example}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
+
+      {isLastInCourse && winResult && <CourseReport challenges={siblings} />}
     </div>
   )
 }

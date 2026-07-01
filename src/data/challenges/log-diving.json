@@ -1,0 +1,52 @@
+[
+  {
+    "id": "log-1",
+    "title": "Find the crash",
+    "description": "A 40-line server log has exactly one fatal error buried in it. Find it and flag it for escalation - don't scroll for it.",
+    "category": "log-diving",
+    "difficulty": "medium",
+    "startText": "00:00:00 INFO  server starting up\n00:00:01 DEBUG loading configuration from disk\n00:00:02 DEBUG connecting to database\n00:00:03 WARN  database connection established\n00:00:04 DEBUG cache warm-up complete\n00:00:05 DEBUG listening on port 8080\n00:00:06 INFO  accepted connection from 10.0.0.4\n00:00:07 DEBUG accepted connection from 10.0.0.9\n00:00:08 DEBUG request GET /health 200\n00:00:09 INFO  request GET /users 200\n00:00:10 WARN  request POST /users 201\n00:00:11 DEBUG cache miss for key user:412\n00:00:12 INFO  request GET /users/412 200\n00:00:13 DEBUG background job queue drained\n00:00:14 DEBUG accepted connection from 10.0.0.2\n00:00:15 INFO  request GET /orders 200\n00:00:16 DEBUG retrying flaky upstream call\n00:00:17 WARN  request POST /orders 201\n00:00:18 INFO  scheduled cleanup task started\n00:00:19 DEBUG scheduled cleanup task finished\n00:00:20 DEBUG accepted connection from 10.0.0.7\n00:00:21 INFO  request GET /health 200\n00:00:22 DEBUG memory usage at 61 percent\n00:00:23 DEBUG request GET /orders/88 200\n00:00:24 WARN  rotating log file\n00:00:25 DEBUG accepted connection from 10.0.0.11\n00:00:26 FATAL unhandled exception in worker pool\n00:00:27 INFO  request GET /users 200\n00:00:28 DEBUG request POST /login 200\n00:00:29 DEBUG session cache pruned\n00:00:30 INFO  accepted connection from 10.0.0.3\n00:00:31 WARN  request GET /health 200\n00:00:32 DEBUG request GET /orders 200\n00:00:33 INFO  cache miss for key order:19\n00:00:34 DEBUG request GET /orders/19 200\n00:00:35 DEBUG background job queue drained\n00:00:36 INFO  accepted connection from 10.0.0.5\n00:00:37 DEBUG request GET /health 200\n00:00:38 WARN  shutting down worker 2\n00:00:39 INFO  server shutdown complete",
+    "endText": "00:00:00 INFO  server starting up\n00:00:01 DEBUG loading configuration from disk\n00:00:02 DEBUG connecting to database\n00:00:03 WARN  database connection established\n00:00:04 DEBUG cache warm-up complete\n00:00:05 DEBUG listening on port 8080\n00:00:06 INFO  accepted connection from 10.0.0.4\n00:00:07 DEBUG accepted connection from 10.0.0.9\n00:00:08 DEBUG request GET /health 200\n00:00:09 INFO  request GET /users 200\n00:00:10 WARN  request POST /users 201\n00:00:11 DEBUG cache miss for key user:412\n00:00:12 INFO  request GET /users/412 200\n00:00:13 DEBUG background job queue drained\n00:00:14 DEBUG accepted connection from 10.0.0.2\n00:00:15 INFO  request GET /orders 200\n00:00:16 DEBUG retrying flaky upstream call\n00:00:17 WARN  request POST /orders 201\n00:00:18 INFO  scheduled cleanup task started\n00:00:19 DEBUG scheduled cleanup task finished\n00:00:20 DEBUG accepted connection from 10.0.0.7\n00:00:21 INFO  request GET /health 200\n00:00:22 DEBUG memory usage at 61 percent\n00:00:23 DEBUG request GET /orders/88 200\n00:00:24 WARN  rotating log file\n00:00:25 DEBUG accepted connection from 10.0.0.11\n00:00:26 FATAL unhandled exception in worker pool -- escalate\n00:00:27 INFO  request GET /users 200\n00:00:28 DEBUG request POST /login 200\n00:00:29 DEBUG session cache pruned\n00:00:30 INFO  accepted connection from 10.0.0.3\n00:00:31 WARN  request GET /health 200\n00:00:32 DEBUG request GET /orders 200\n00:00:33 INFO  cache miss for key order:19\n00:00:34 DEBUG request GET /orders/19 200\n00:00:35 DEBUG background job queue drained\n00:00:36 INFO  accepted connection from 10.0.0.5\n00:00:37 DEBUG request GET /health 200\n00:00:38 WARN  shutting down worker 2\n00:00:39 INFO  server shutdown complete",
+    "parKeystrokes": 20,
+    "hint": "/FATAL<CR> jumps straight to the one line that matters, wherever it is in the file. A appends at the end of the current line without needing $ first.",
+    "techniques": [
+      {
+        "id": "search-jump",
+        "label": "Search to jump across a large file (/pattern<CR>)",
+        "pattern": "/[^<]+<CR>",
+        "example": "/FATAL<CR> jumps straight to the one line that matters in a 40-line file."
+      },
+      {
+        "id": "append-eol",
+        "label": "Append at end of line (A)",
+        "pattern": "A",
+        "example": "A appends at the end of the current line without needing $ first."
+      }
+    ]
+  },
+  {
+    "id": "log-2",
+    "title": "Tag every warning",
+    "description": "Every WARN line in this log needs a [REVIEW] tag at the front, scattered across all 40 lines. Find them and replay the fix instead of repeating it by hand.",
+    "category": "log-diving",
+    "difficulty": "hard",
+    "startText": "00:00:00 INFO  server starting up\n00:00:01 DEBUG loading configuration from disk\n00:00:02 DEBUG connecting to database\n00:00:03 WARN  database connection established\n00:00:04 DEBUG cache warm-up complete\n00:00:05 DEBUG listening on port 8080\n00:00:06 INFO  accepted connection from 10.0.0.4\n00:00:07 DEBUG accepted connection from 10.0.0.9\n00:00:08 DEBUG request GET /health 200\n00:00:09 INFO  request GET /users 200\n00:00:10 WARN  request POST /users 201\n00:00:11 DEBUG cache miss for key user:412\n00:00:12 INFO  request GET /users/412 200\n00:00:13 DEBUG background job queue drained\n00:00:14 DEBUG accepted connection from 10.0.0.2\n00:00:15 INFO  request GET /orders 200\n00:00:16 DEBUG retrying flaky upstream call\n00:00:17 WARN  request POST /orders 201\n00:00:18 INFO  scheduled cleanup task started\n00:00:19 DEBUG scheduled cleanup task finished\n00:00:20 DEBUG accepted connection from 10.0.0.7\n00:00:21 INFO  request GET /health 200\n00:00:22 DEBUG memory usage at 61 percent\n00:00:23 DEBUG request GET /orders/88 200\n00:00:24 WARN  rotating log file\n00:00:25 DEBUG accepted connection from 10.0.0.11\n00:00:26 FATAL unhandled exception in worker pool\n00:00:27 INFO  request GET /users 200\n00:00:28 DEBUG request POST /login 200\n00:00:29 DEBUG session cache pruned\n00:00:30 INFO  accepted connection from 10.0.0.3\n00:00:31 WARN  request GET /health 200\n00:00:32 DEBUG request GET /orders 200\n00:00:33 INFO  cache miss for key order:19\n00:00:34 DEBUG request GET /orders/19 200\n00:00:35 DEBUG background job queue drained\n00:00:36 INFO  accepted connection from 10.0.0.5\n00:00:37 DEBUG request GET /health 200\n00:00:38 WARN  shutting down worker 2\n00:00:39 INFO  server shutdown complete",
+    "endText": "00:00:00 INFO  server starting up\n00:00:01 DEBUG loading configuration from disk\n00:00:02 DEBUG connecting to database\n[REVIEW] 00:00:03 WARN  database connection established\n00:00:04 DEBUG cache warm-up complete\n00:00:05 DEBUG listening on port 8080\n00:00:06 INFO  accepted connection from 10.0.0.4\n00:00:07 DEBUG accepted connection from 10.0.0.9\n00:00:08 DEBUG request GET /health 200\n00:00:09 INFO  request GET /users 200\n[REVIEW] 00:00:10 WARN  request POST /users 201\n00:00:11 DEBUG cache miss for key user:412\n00:00:12 INFO  request GET /users/412 200\n00:00:13 DEBUG background job queue drained\n00:00:14 DEBUG accepted connection from 10.0.0.2\n00:00:15 INFO  request GET /orders 200\n00:00:16 DEBUG retrying flaky upstream call\n[REVIEW] 00:00:17 WARN  request POST /orders 201\n00:00:18 INFO  scheduled cleanup task started\n00:00:19 DEBUG scheduled cleanup task finished\n00:00:20 DEBUG accepted connection from 10.0.0.7\n00:00:21 INFO  request GET /health 200\n00:00:22 DEBUG memory usage at 61 percent\n00:00:23 DEBUG request GET /orders/88 200\n[REVIEW] 00:00:24 WARN  rotating log file\n00:00:25 DEBUG accepted connection from 10.0.0.11\n00:00:26 FATAL unhandled exception in worker pool\n00:00:27 INFO  request GET /users 200\n00:00:28 DEBUG request POST /login 200\n00:00:29 DEBUG session cache pruned\n00:00:30 INFO  accepted connection from 10.0.0.3\n[REVIEW] 00:00:31 WARN  request GET /health 200\n00:00:32 DEBUG request GET /orders 200\n00:00:33 INFO  cache miss for key order:19\n00:00:34 DEBUG request GET /orders/19 200\n00:00:35 DEBUG background job queue drained\n00:00:36 INFO  accepted connection from 10.0.0.5\n00:00:37 DEBUG request GET /health 200\n[REVIEW] 00:00:38 WARN  shutting down worker 2\n00:00:39 INFO  server shutdown complete",
+    "parKeystrokes": 25,
+    "hint": "Search to the first WARN, then record a macro that tags the line, jumps to the end of it with $ (so the next search doesn't re-match the line you just edited), and searches on with n. Replay it with a count like 5@a.",
+    "techniques": [
+      {
+        "id": "search-jump",
+        "label": "Search to jump across a large file (/pattern<CR>)",
+        "pattern": "/[^<]+<CR>",
+        "example": "/WARN<CR> jumps straight to the first match, then n repeats the jump."
+      },
+      {
+        "id": "macro-record-replay",
+        "label": "Record & replay a macro (qa ... q, @a)",
+        "pattern": "qa[\\s\\S]*q[\\s\\S]*@a",
+        "example": "qa records \"tag the line, jump to the next match\" as one macro; 5@a replays it across the rest of the file."
+      }
+    ]
+  }
+]
