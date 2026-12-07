@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ladder-15-01",
+    "title": "Search to jump",
+    "description": "Turn debug off.",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "name = app\nport = 80\nhost = local\nmode = fast\ndebug = true\nlog = on",
+    "endText": "name = app\nport = 80\nhost = local\nmode = fast\ndebug = false\nlog = on",
+    "parKeystrokes": 11,
+    "parSolution": "/tr<CR>cwfalse",
+    "hint": "Type / then a few letters and <CR>. The pattern only needs to be unique enough: \"tr\" only appears in \"true\".",
+    "techniques": [
+      {
+        "id": "search",
+        "label": "Search",
+        "pattern": "/",
+        "example": "/ - jump to a match"
+      }
+    ]
+  },
+  {
+    "id": "ladder-15-02",
+    "title": "Next match",
+    "description": "Delete both \"drop\" lines.",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "keep\nkeep\nkeep\ndrop\nkeep\nkeep\nkeep\nkeep\ndrop\nkeep",
+    "endText": "keep\nkeep\nkeep\nkeep\nkeep\nkeep\nkeep\nkeep",
+    "parKeystrokes": 9,
+    "parSolution": "/dr<CR>ddndd",
+    "hint": "n jumps to the next match of the last search, so you only type the pattern once.",
+    "techniques": [
+      {
+        "id": "next-match",
+        "label": "Next match",
+        "pattern": "n",
+        "example": "n - repeat the search"
+      }
+    ]
+  },
+  {
+    "id": "ladder-15-03",
+    "title": "Word under the cursor",
+    "description": "Change the second \"foo\" to \"baz\".",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "foo = 1\nbar = foo + 1",
+    "endText": "foo = 1\nbar = baz + 1",
+    "parKeystrokes": 6,
+    "parSolution": "*cwbaz",
+    "hint": "* searches for the whole word under the cursor and jumps to its next occurrence - no typing needed.",
+    "techniques": [
+      {
+        "id": "search-word",
+        "label": "Search word",
+        "pattern": "\\*",
+        "example": "* - search for the word under the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-15-04",
+    "title": "Search a signature",
+    "description": "Sign the note as Alex instead.",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "Hi team,\nThe build is green.\nShip it.\n\nThanks,\nSam",
+    "endText": "Hi team,\nThe build is green.\nShip it.\n\nThanks,\nAlex",
+    "parKeystrokes": 10,
+    "parSolution": "/Sa<CR>cwAlex",
+    "hint": "Search for the name and change it in place. Search ignores where the cursor is on the screen - it just finds the text.",
+    "techniques": [
+      {
+        "id": "search",
+        "label": "Search",
+        "pattern": "/",
+        "example": "/ - jump to a match"
+      }
+    ]
+  },
+  {
+    "id": "ladder-15-05",
+    "title": "Search backwards",
+    "description": "From the bottom, set c to 2.",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "a = 1\nb = 1\nc = 1\nd = 1\ne = 1",
+    "endText": "a = 1\nb = 1\nc = 2\nd = 1\ne = 1",
+    "parKeystrokes": 7,
+    "parSolution": "G?c<CR>$r2",
+    "hint": "? is / in reverse: it searches backwards from the cursor. After G, ?c<CR> finds the c line above, $ goes to its end and r2 replaces the 1.",
+    "techniques": [
+      {
+        "id": "search-backwards",
+        "label": "Search backwards",
+        "pattern": "\\?",
+        "example": "? - jump back to a match"
+      }
+    ]
+  },
+  {
+    "id": "ladder-15-06",
+    "title": "Delete up to a match",
+    "description": "Delete everything before \"Real\".",
+    "category": "ladder-15-search",
+    "difficulty": "hard",
+    "startText": "some junk text then Real start",
+    "endText": "Real start",
+    "parKeystrokes": 5,
+    "parSolution": "d/Re<CR>",
+    "hint": "A search is a motion too: d/Re<CR> deletes from the cursor up to the match.",
+    "techniques": [
+      {
+        "id": "delete-to-match",
+        "label": "Delete to match",
+        "pattern": "d/",
+        "example": "d/ - delete up to a search match"
+      }
+    ]
+  }
+]

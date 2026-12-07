@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ladder-02-01",
+    "title": "Insert before",
+    "description": "Add the missing h.",
+    "category": "ladder-02-insert",
+    "difficulty": "easy",
+    "startText": "ello",
+    "endText": "hello",
+    "parKeystrokes": 2,
+    "parSolution": "ih",
+    "hint": "i switches to insert mode with the cursor before the current character. Type the letter. The level ends as soon as the text matches, so you do not need <Esc> at the very end.",
+    "techniques": [
+      {
+        "id": "insert",
+        "label": "Insert",
+        "pattern": "i",
+        "example": "i - insert before the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-02",
+    "title": "Append after",
+    "description": "Add the missing i after the V.",
+    "category": "ladder-02-insert",
+    "difficulty": "easy",
+    "startText": "Vm is fun",
+    "endText": "Vim is fun",
+    "parKeystrokes": 2,
+    "parSolution": "ai",
+    "hint": "a (\"append\") enters insert mode after the character under the cursor. With the cursor on V, a puts you between V and m.",
+    "techniques": [
+      {
+        "id": "append",
+        "label": "Append",
+        "pattern": "a",
+        "example": "a - insert after the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-03",
+    "title": "Add an ending",
+    "description": "Finish the word with an exclamation mark.",
+    "category": "ladder-02-insert",
+    "difficulty": "easy",
+    "startText": "Done",
+    "endText": "Done!",
+    "parKeystrokes": 5,
+    "parSolution": "llla!",
+    "hint": "Walk to the last letter with l, then a appends after it. (There is a one-key shortcut for \"append at end of line\" in the next stage.)",
+    "techniques": [
+      {
+        "id": "append",
+        "label": "Append",
+        "pattern": "a",
+        "example": "a - insert after the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-04",
+    "title": "Insert a word",
+    "description": "Add \"big \" so it reads \"the big cat\".",
+    "category": "ladder-02-insert",
+    "difficulty": "easy",
+    "startText": "the cat",
+    "endText": "the big cat",
+    "parKeystrokes": 8,
+    "parSolution": "lllabig ",
+    "hint": "Move onto the space after \"the\" and append there. Spaces count as keystrokes when you type them, just like letters.",
+    "techniques": [
+      {
+        "id": "append",
+        "label": "Append",
+        "pattern": "a",
+        "example": "a - insert after the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-05",
+    "title": "Two inserts",
+    "description": "Fix both words: cat and dog.",
+    "category": "ladder-02-insert",
+    "difficulty": "easy",
+    "startText": "ct\ndg",
+    "endText": "cat\ndog",
+    "parKeystrokes": 6,
+    "parSolution": "aa<Esc>jio",
+    "hint": "a adds the missing a after c. <Esc> returns to normal mode and the cursor steps back onto the letter you typed. j moves down to the g, and i inserts o before it.",
+    "techniques": [
+      {
+        "id": "leave-insert-mode",
+        "label": "Leave insert mode",
+        "pattern": "<Esc>",
+        "example": "<Esc> - go back to normal mode"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-06",
+    "title": "Two typos",
+    "description": "Make it \"first\" and \"second\".",
+    "category": "ladder-02-insert",
+    "difficulty": "medium",
+    "startText": "fist\nsecnd",
+    "endText": "first\nsecond",
+    "parKeystrokes": 8,
+    "parSolution": "llir<Esc>jao",
+    "hint": "Insert r before the s, escape, then j lands on the c of \"secnd\" - a appends the o right after it.",
+    "techniques": [
+      {
+        "id": "leave-insert-mode",
+        "label": "Leave insert mode",
+        "pattern": "<Esc>",
+        "example": "<Esc> - go back to normal mode"
+      }
+    ]
+  },
+  {
+    "id": "ladder-02-07",
+    "title": "Split a word",
+    "description": "Separate the two words with a space.",
+    "category": "ladder-02-insert",
+    "difficulty": "medium",
+    "startText": "goodmorning",
+    "endText": "good morning",
+    "parKeystrokes": 5,
+    "parSolution": "llla ",
+    "hint": "Stand on the d, then append a space. a is often one keystroke cheaper than walking one more step and using i.",
+    "techniques": [
+      {
+        "id": "append",
+        "label": "Append",
+        "pattern": "a",
+        "example": "a - insert after the cursor"
+      }
+    ]
+  }
+]

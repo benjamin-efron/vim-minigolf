@@ -1,0 +1,128 @@
+[
+  {
+    "id": "ladder-16-01",
+    "title": "Repeat an append",
+    "description": "End every line with a semicolon.",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "let a = 1\nlet b = 2\nlet c = 3",
+    "endText": "let a = 1;\nlet b = 2;\nlet c = 3;",
+    "parKeystrokes": 7,
+    "parSolution": "A;<Esc>j.j.",
+    "hint": "A;<Esc> is one change. j moves down and . replays the whole thing, including the jump to the end of the line.",
+    "techniques": [
+      {
+        "id": "dot-repeat",
+        "label": "Dot repeat",
+        "pattern": "\\.",
+        "example": ". - repeat the last change"
+      }
+    ]
+  },
+  {
+    "id": "ladder-16-02",
+    "title": "Repeat a deletion",
+    "description": "Delete both TODO lines.",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "keep\nTODO\nkeep\nTODO\nkeep",
+    "endText": "keep\nkeep\nkeep",
+    "parKeystrokes": 5,
+    "parSolution": "jddj.",
+    "hint": "dd is a change too, so . repeats it.",
+    "techniques": [
+      {
+        "id": "dot-repeat",
+        "label": "Dot repeat",
+        "pattern": "\\.",
+        "example": ". - repeat the last change"
+      }
+    ]
+  },
+  {
+    "id": "ladder-16-03",
+    "title": "Comment a block",
+    "description": "Comment out all four lines.",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "a\nb\nc\nd",
+    "endText": "// a\n// b\n// c\n// d",
+    "parKeystrokes": 11,
+    "parSolution": "I// <Esc>j.j.j.",
+    "hint": "Make the first edit with I, then alternate j and . down the block.",
+    "techniques": [
+      {
+        "id": "dot-repeat",
+        "label": "Dot repeat",
+        "pattern": "\\.",
+        "example": ". - repeat the last change"
+      }
+    ]
+  },
+  {
+    "id": "ladder-16-04",
+    "title": "Remove the filler",
+    "description": "Delete every \"um\".",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "um so um yeah um ok",
+    "endText": "so yeah ok",
+    "parKeystrokes": 6,
+    "parSolution": "dww.w.",
+    "hint": "dw removes the first \"um \". Then w hops to the next one and . deletes it.",
+    "techniques": [
+      {
+        "id": "dot-repeat",
+        "label": "Dot repeat",
+        "pattern": "\\.",
+        "example": ". - repeat the last change"
+      }
+    ]
+  },
+  {
+    "id": "ladder-16-05",
+    "title": "Search and repeat",
+    "description": "Make both values green.",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "fill: red;\nstroke: red;",
+    "endText": "fill: green;\nstroke: green;",
+    "parKeystrokes": 15,
+    "parSolution": "/red<CR>cwgreen<Esc>n.",
+    "hint": "The classic combo: search, change once, then n to the next match and . to repeat the change.",
+    "techniques": [
+      {
+        "id": "next-and-repeat",
+        "label": "Next and repeat",
+        "pattern": "n\\.",
+        "example": "n. - jump to the next match and repeat the change"
+      }
+    ]
+  },
+  {
+    "id": "ladder-16-06",
+    "title": "Rename everywhere",
+    "description": "Rename count to total on every line.",
+    "category": "ladder-16-dot",
+    "difficulty": "hard",
+    "startText": "let count = 0\ncount += 1\nprint(count)",
+    "endText": "let total = 0\ntotal += 1\nprint(total)",
+    "parKeystrokes": 15,
+    "parSolution": "w*ciwtotal<Esc>n.n.",
+    "hint": "w onto \"count\", * jumps to the next one and sets the search. ciw changes it, then n. twice handles the rest (the search wraps around to the top).",
+    "techniques": [
+      {
+        "id": "search-word",
+        "label": "Search word",
+        "pattern": "\\*",
+        "example": "* - search for the word under the cursor"
+      },
+      {
+        "id": "dot-repeat",
+        "label": "Dot repeat",
+        "pattern": "\\.",
+        "example": ". - repeat the last change"
+      }
+    ]
+  }
+]

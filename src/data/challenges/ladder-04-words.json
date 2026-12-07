@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-04-01",
+    "title": "Next word",
+    "description": "Add \"quick \" before brown.",
+    "category": "ladder-04-words",
+    "difficulty": "easy",
+    "startText": "the brown fox",
+    "endText": "the quick brown fox",
+    "parKeystrokes": 8,
+    "parSolution": "wiquick ",
+    "hint": "w jumps to the start of the next word. Then i inserts before it.",
+    "techniques": [
+      {
+        "id": "word-forward",
+        "label": "Word forward",
+        "pattern": "w",
+        "example": "w - jump to the next word start"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-02",
+    "title": "Two words over",
+    "description": "Add \"three \" before four.",
+    "category": "ladder-04-words",
+    "difficulty": "easy",
+    "startText": "one two four",
+    "endText": "one two three four",
+    "parKeystrokes": 9,
+    "parSolution": "wwithree ",
+    "hint": "Each w hops one word. Two hops land on \"four\".",
+    "techniques": [
+      {
+        "id": "word-forward-twice",
+        "label": "Word forward twice",
+        "pattern": "ww",
+        "example": "ww - hop two words"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-03",
+    "title": "End of word",
+    "description": "Make \"make\" into \"makes\".",
+    "category": "ladder-04-words",
+    "difficulty": "easy",
+    "startText": "make it plural",
+    "endText": "makes it plural",
+    "parKeystrokes": 3,
+    "parSolution": "eas",
+    "hint": "e jumps to the end of the current or next word. a then appends right after its last letter.",
+    "techniques": [
+      {
+        "id": "end-of-word",
+        "label": "End of word",
+        "pattern": "e",
+        "example": "e - jump to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-04",
+    "title": "Plural pair",
+    "description": "Make both nouns plural: cars and vans.",
+    "category": "ladder-04-words",
+    "difficulty": "easy",
+    "startText": "red car blue van",
+    "endText": "red cars blue vans",
+    "parKeystrokes": 9,
+    "parSolution": "eeas<Esc>eeas",
+    "hint": "From the start, the first e lands on the end of \"red\", the second on the end of \"car\". After typing s and <Esc>, two more e presses reach the end of \"van\".",
+    "techniques": [
+      {
+        "id": "end-of-word",
+        "label": "End of word",
+        "pattern": "e",
+        "example": "e - jump to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-05",
+    "title": "Back one word",
+    "description": "Add the missing b in \"ball\".",
+    "category": "ladder-04-words",
+    "difficulty": "easy",
+    "startText": "a big red all",
+    "endText": "a big red ball",
+    "parKeystrokes": 4,
+    "parSolution": "$bib",
+    "hint": "$ goes to the end of the line, then b moves back to the start of that last word. Often the end of a line is the quickest landmark.",
+    "techniques": [
+      {
+        "id": "word-back",
+        "label": "Word back",
+        "pattern": "b",
+        "example": "b - jump back to the word start"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-06",
+    "title": "Big words",
+    "description": "Insert \"w=0 \" before z.",
+    "category": "ladder-04-words",
+    "difficulty": "medium",
+    "startText": "x=1 y=2 z=3",
+    "endText": "x=1 y=2 w=0 z=3",
+    "parKeystrokes": 7,
+    "parSolution": "WWiw=0 ",
+    "hint": "w treats = and digits as separate words, so it stops a lot. W (\"WORD\") only stops after spaces, so x=1 counts as one WORD.",
+    "techniques": [
+      {
+        "id": "word-forward",
+        "label": "WORD forward",
+        "pattern": "W",
+        "example": "W - jump to the next space-separated word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-07",
+    "title": "Big word end",
+    "description": "Make \"foo.bar\" into \"foo.bars\".",
+    "category": "ladder-04-words",
+    "difficulty": "medium",
+    "startText": "foo.bar baz",
+    "endText": "foo.bars baz",
+    "parKeystrokes": 3,
+    "parSolution": "Eas",
+    "hint": "e would stop at the end of \"foo\" because the dot splits words. E jumps to the end of the whole WORD \"foo.bar\".",
+    "techniques": [
+      {
+        "id": "word-end",
+        "label": "WORD end",
+        "pattern": "E",
+        "example": "E - jump to the end of the space-separated word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-04-08",
+    "title": "Big word back",
+    "description": "Put \"x.\" in front of the dotted name at the end.",
+    "category": "ladder-04-words",
+    "difficulty": "medium",
+    "startText": "see a.b.c",
+    "endText": "see x.a.b.c",
+    "parKeystrokes": 5,
+    "parSolution": "$Bix.",
+    "hint": "From the end, b would only reach \"c\". B jumps back over the whole WORD \"a.b.c\".",
+    "techniques": [
+      {
+        "id": "word-back",
+        "label": "WORD back",
+        "pattern": "B",
+        "example": "B - jump back to the start of the space-separated word"
+      }
+    ]
+  }
+]

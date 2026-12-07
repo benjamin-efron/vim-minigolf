@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ladder-17-01",
+    "title": "Select and delete",
+    "description": "Remove \"cruel \".",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "hello cruel world",
+    "endText": "hello world",
+    "parKeystrokes": 5,
+    "parSolution": "wvwhd",
+    "hint": "v starts a selection at the cursor. w extends it to the next word, h backs off one character so the selection ends on the space. d deletes it.",
+    "techniques": [
+      {
+        "id": "visual",
+        "label": "Visual",
+        "pattern": "v",
+        "example": "v - select characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-02",
+    "title": "Select lines",
+    "description": "Remove the three x lines.",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "keep\nx\nx\nx\nkeep",
+    "endText": "keep\nkeep",
+    "parKeystrokes": 5,
+    "parSolution": "jVjjd",
+    "hint": "V selects whole lines. Extend it with j, then d.",
+    "techniques": [
+      {
+        "id": "visual-line",
+        "label": "Visual line",
+        "pattern": "V",
+        "example": "V - select whole lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-03",
+    "title": "Change a selection",
+    "description": "Make it \"The blue car\".",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "The red, red car",
+    "endText": "The blue car",
+    "parKeystrokes": 9,
+    "parSolution": "wvEecblue",
+    "hint": "Select \"red, red\" with v, E and e, then c replaces the selection with what you type.",
+    "techniques": [
+      {
+        "id": "visual",
+        "label": "Visual",
+        "pattern": "v",
+        "example": "v - select characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-04",
+    "title": "Uppercase a word",
+    "description": "Make \"this\" loud.",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "make this loud",
+    "endText": "make THIS loud",
+    "parKeystrokes": 4,
+    "parSolution": "wveU",
+    "hint": "In visual mode U uppercases the selection (and u lowercases it).",
+    "techniques": [
+      {
+        "id": "uppercase-selection",
+        "label": "Uppercase selection",
+        "pattern": "U",
+        "example": "U - uppercase the selected text"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-05",
+    "title": "Block insert",
+    "description": "Turn the lines into a bulleted list.",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "a\nb\nc",
+    "endText": "- a\n- b\n- c",
+    "parKeystrokes": 6,
+    "parSolution": "<C-v>jjI- ",
+    "hint": "<C-v> starts a block selection down a column, jj extends it, and I inserts on every line of the block. In this editor every line updates as you type. In real Vim the other lines only fill in when you press <Esc>.",
+    "techniques": [
+      {
+        "id": "visual-block",
+        "label": "Visual block",
+        "pattern": "<C-v>",
+        "example": "<C-v> - select a column block"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-06",
+    "title": "Block delete",
+    "description": "Remove the numbering.",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "1. a\n2. b\n3. c",
+    "endText": "a\nb\nc",
+    "parKeystrokes": 6,
+    "parSolution": "<C-v>jjlld",
+    "hint": "Select a three-column-wide block across the lines with <C-v>, j and l, then d deletes just that block.",
+    "techniques": [
+      {
+        "id": "visual-block",
+        "label": "Visual block",
+        "pattern": "<C-v>",
+        "example": "<C-v> - select a column block"
+      }
+    ]
+  },
+  {
+    "id": "ladder-17-07",
+    "title": "Visual then substitute",
+    "description": "Prefix the lines with \"- \".",
+    "category": "ladder-17-visual",
+    "difficulty": "hard",
+    "startText": "a\nb\nc",
+    "endText": "- a\n- b\n- c",
+    "parKeystrokes": 12,
+    "parSolution": "Vjj:s/^/- /<CR>",
+    "hint": "Press : in visual mode and Vim fills in the range of the selection for you. ^ matches the start of each line.",
+    "techniques": [
+      {
+        "id": "substitute",
+        "label": "Substitute",
+        "pattern": ":s",
+        "example": ":s - replace text with :s"
+      }
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-07-01",
+    "title": "Replace one letter",
+    "description": "Fix the vowel.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "medium",
+    "startText": "hallo",
+    "endText": "hello",
+    "parKeystrokes": 3,
+    "parSolution": "lre",
+    "hint": "r replaces the character under the cursor with the next key you type and stays in normal mode. No <Esc> needed.",
+    "techniques": [
+      {
+        "id": "replace",
+        "label": "Replace",
+        "pattern": "r",
+        "example": "r - replace one character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-02",
+    "title": "Capitalize",
+    "description": "Capitalize the name.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "medium",
+    "startText": "vim",
+    "endText": "Vim",
+    "parKeystrokes": 1,
+    "parSolution": "~",
+    "hint": "~ toggles the case of the character under the cursor and moves right.",
+    "techniques": [
+      {
+        "id": "toggle-case",
+        "label": "Toggle case",
+        "pattern": "~",
+        "example": "~ - flip the case of a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-03",
+    "title": "Shout an acronym",
+    "description": "Make it all capitals.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "medium",
+    "startText": "nasa",
+    "endText": "NASA",
+    "parKeystrokes": 2,
+    "parSolution": "4~",
+    "hint": "A count works with ~ too: 4~ flips four characters.",
+    "techniques": [
+      {
+        "id": "counted-toggle-case",
+        "label": "Counted toggle case",
+        "pattern": "4~",
+        "example": "4~ - flip the case of four characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-04",
+    "title": "Swap two letters",
+    "description": "Fix the classic typo.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "medium",
+    "startText": "teh",
+    "endText": "the",
+    "parKeystrokes": 3,
+    "parSolution": "lxp",
+    "hint": "x deletes the e (Vim keeps it in a register), and p puts it back after the next character. \"xp\" is the muscle-memory way to swap two letters.",
+    "techniques": [
+      {
+        "id": "swap-characters",
+        "label": "Swap characters",
+        "pattern": "xp",
+        "example": "xp - swap two characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-05",
+    "title": "Replace with a count",
+    "description": "Turn the dots into dashes.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "medium",
+    "startText": "x....y",
+    "endText": "x----y",
+    "parKeystrokes": 4,
+    "parSolution": "l4r-",
+    "hint": "4r- replaces four characters with dashes in one go.",
+    "techniques": [
+      {
+        "id": "counted-replace",
+        "label": "Counted replace",
+        "pattern": "4r",
+        "example": "4r - replace four characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-06",
+    "title": "Substitute three letters",
+    "description": "Change \"cat\" to \"dog\".",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "hard",
+    "startText": "lazy cat",
+    "endText": "lazy dog",
+    "parKeystrokes": 7,
+    "parSolution": "5l3sdog",
+    "hint": "s deletes the character under the cursor and enters insert mode. 3s deletes three characters first, then you type the replacement.",
+    "techniques": [
+      {
+        "id": "counted-substitute",
+        "label": "Counted substitute",
+        "pattern": "3s",
+        "example": "3s - delete three characters and insert"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-07",
+    "title": "Two swaps",
+    "description": "Fix both swapped letters.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "hard",
+    "startText": "Teh qiuck fox",
+    "endText": "The quick fox",
+    "parKeystrokes": 8,
+    "parSolution": "lxplllxp",
+    "hint": "xp fixes \"Teh\". The cursor ends on the e you just put, so three l steps reach the i in \"qiuck\" for a second xp.",
+    "techniques": [
+      {
+        "id": "swap-characters",
+        "label": "Swap characters",
+        "pattern": "xp",
+        "example": "xp - swap two characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-07-08",
+    "title": "Shout the label",
+    "description": "Make the first word upper case.",
+    "category": "ladder-07-quick-fixes",
+    "difficulty": "hard",
+    "startText": "warning: fire",
+    "endText": "WARNING: fire",
+    "parKeystrokes": 2,
+    "parSolution": "7~",
+    "hint": "7~ flips seven characters. Only letters change case, so the count can safely run past punctuation.",
+    "techniques": [
+      {
+        "id": "toggle-case",
+        "label": "Toggle case",
+        "pattern": "~",
+        "example": "~ - flip the case of a character"
+      }
+    ]
+  }
+]

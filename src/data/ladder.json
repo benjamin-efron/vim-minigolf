@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ladder-01-hjkl",
+    "title": "1. Move with h j k l",
+    "description": "The home-row arrows. Walk the cursor to a stray character and delete it with x."
+  },
+  {
+    "id": "ladder-02-insert",
+    "title": "2. Insert and Escape",
+    "description": "i inserts before the cursor, a appends after it, <Esc> goes back to normal mode."
+  },
+  {
+    "id": "ladder-03-line-edges",
+    "title": "3. Line Edges",
+    "description": "0 and ^ jump to the start of a line, $ to the end. I and A insert at those edges."
+  },
+  {
+    "id": "ladder-04-words",
+    "title": "4. Word Hops",
+    "description": "w jumps to the next word start, e to a word end, b back to a word start. W, E, B treat punctuation as part of the word."
+  },
+  {
+    "id": "ladder-05-lines",
+    "title": "5. Whole Lines",
+    "description": "dd deletes a line, o and O open a new line below or above, J joins lines."
+  },
+  {
+    "id": "ladder-06-counts",
+    "title": "6. Counts",
+    "description": "Put a number before a motion or command to repeat it: 3w, 5j, 4x, 2dd."
+  },
+  {
+    "id": "ladder-07-quick-fixes",
+    "title": "7. Quick Fixes",
+    "description": "One-key repairs: r replaces a character, ~ flips case, xp swaps two letters, s substitutes."
+  },
+  {
+    "id": "ladder-08-delete-motion",
+    "title": "8. Delete with a Motion",
+    "description": "d is an operator: it waits for a motion and deletes that much. dw, de, d$ (or D), dj."
+  },
+  {
+    "id": "ladder-09-change-motion",
+    "title": "9. Change with a Motion",
+    "description": "c deletes like d and then drops you into insert mode: cw, c2w, C, cc."
+  },
+  {
+    "id": "ladder-10-yank-put",
+    "title": "10. Yank and Put",
+    "description": "y copies (\"yanks\"), p puts after the cursor, P puts before. dd also keeps what it deleted, ready to put."
+  },
+  {
+    "id": "ladder-11-find",
+    "title": "11. Find on the Line",
+    "description": "f jumps onto a character, t stops just before it. F and T search backwards. ; repeats the last find."
+  },
+  {
+    "id": "ladder-12-find-operators",
+    "title": "12. Find + Operators",
+    "description": "f and t are motions, so operators use them: dt) deletes up to a ), cf, ct."
+  },
+  {
+    "id": "ladder-13-text-objects",
+    "title": "13. Text Objects",
+    "description": "After d, c or y, \"i\" means inside and \"a\" means around: iw, aw, i\", i(, i{, i[, ap."
+  },
+  {
+    "id": "ladder-14-jumps",
+    "title": "14. Jumping Around the File",
+    "description": "gg goes to the top, G to the bottom, 7G to line 7, % to a matching bracket, } to the next blank line."
+  },
+  {
+    "id": "ladder-15-search",
+    "title": "15. Search",
+    "description": "/pattern<CR> jumps to the next match, n and N repeat it, * searches for the word under the cursor."
+  },
+  {
+    "id": "ladder-16-dot",
+    "title": "16. The Dot Command",
+    "description": ". repeats your last change. Make one good change, then move and press . instead of retyping."
+  },
+  {
+    "id": "ladder-17-visual",
+    "title": "17. Visual Mode",
+    "description": "v selects characters, V selects lines, <C-v> selects a block. Then an operator acts on the selection."
+  },
+  {
+    "id": "ladder-18-case-numbers",
+    "title": "18. Case and Numbers",
+    "description": "gU and gu change case over a motion. <C-a> and <C-x> add to and subtract from numbers."
+  },
+  {
+    "id": "ladder-19-substitute",
+    "title": "19. Substitute",
+    "description": ":s/old/new/ replaces text on a line, :%s does the whole file, g replaces every match on a line."
+  },
+  {
+    "id": "ladder-20-macros",
+    "title": "20. Registers and Macros",
+    "description": "q records keys into a register, @ replays them. Named registers (\"a) hold text you want to keep around."
+  }
+]

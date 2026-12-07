@@ -1,0 +1,168 @@
+[
+  {
+    "id": "ladder-03-01",
+    "title": "Jump to the end",
+    "description": "Remove the trailing extra mark.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "easy",
+    "startText": "Hello world!!",
+    "endText": "Hello world!",
+    "parKeystrokes": 2,
+    "parSolution": "$x",
+    "hint": "$ jumps to the last character of the line (like $ means end in regular expressions). Then x deletes it.",
+    "techniques": [
+      {
+        "id": "end-of-line",
+        "label": "End of line",
+        "pattern": "\\$",
+        "example": "$ - jump to the last character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-02",
+    "title": "Append at the end",
+    "description": "Add an exclamation mark.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "easy",
+    "startText": "Hello world",
+    "endText": "Hello world!",
+    "parKeystrokes": 2,
+    "parSolution": "A!",
+    "hint": "A = \"Append at end of line\". It is $ followed by a, in one key.",
+    "techniques": [
+      {
+        "id": "append-at-end",
+        "label": "Append at end",
+        "pattern": "A",
+        "example": "A - insert at the end of the line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-03",
+    "title": "Insert at the start",
+    "description": "Add \"let \" before the indented code.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "easy",
+    "startText": "    x = 1",
+    "endText": "    let x = 1",
+    "parKeystrokes": 5,
+    "parSolution": "Ilet ",
+    "hint": "I = \"Insert at line start\", but it skips the indentation and lands on the first non-blank character. i at column 0 would put the text before the spaces.",
+    "techniques": [
+      {
+        "id": "insert-at-start",
+        "label": "Insert at start",
+        "pattern": "I",
+        "example": "I - insert before the first non-blank"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-04",
+    "title": "Both ends",
+    "description": "Remove the dash at each end.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "easy",
+    "startText": "-hello world-",
+    "endText": "hello world",
+    "parKeystrokes": 3,
+    "parSolution": "x$x",
+    "hint": "x deletes the first dash right where the cursor starts. $ jumps to the end and x deletes the other one.",
+    "techniques": [
+      {
+        "id": "end-of-line",
+        "label": "End of line",
+        "pattern": "\\$",
+        "example": "$ - jump to the last character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-05",
+    "title": "Skip the indent",
+    "description": "Uncomment the second line by removing its #.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "easy",
+    "startText": "if ok:\n    #run()",
+    "endText": "if ok:\n    run()",
+    "parKeystrokes": 3,
+    "parSolution": "j^x",
+    "hint": "j moves down but keeps column 0, which is blank space. ^ jumps to the first non-blank character of the line. (0 is the true first column, ^ is the first real text.)",
+    "techniques": [
+      {
+        "id": "first-non-blank",
+        "label": "First non-blank",
+        "pattern": "\\^",
+        "example": "^ - jump to the first non-blank character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-06",
+    "title": "Wrap it up",
+    "description": "Put angle brackets around the word.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "medium",
+    "startText": "hello",
+    "endText": "<hello>",
+    "parKeystrokes": 5,
+    "parSolution": "I<<Esc>A>",
+    "hint": "I< inserts at the start. <Esc> back to normal mode, then A> appends at the end. Two edges, two one-key jumps.",
+    "techniques": [
+      {
+        "id": "insert-at-start",
+        "label": "Insert at start",
+        "pattern": "I",
+        "example": "I - insert before the first non-blank"
+      },
+      {
+        "id": "append-at-end",
+        "label": "Append at end",
+        "pattern": "A",
+        "example": "A - insert at the end of the line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-07",
+    "title": "Semicolons",
+    "description": "End both lines with a semicolon.",
+    "category": "ladder-03-line-edges",
+    "difficulty": "medium",
+    "startText": "let a = 1\nlet b = 2",
+    "endText": "let a = 1;\nlet b = 2;",
+    "parKeystrokes": 6,
+    "parSolution": "A;<Esc>jA;",
+    "hint": "A; finishes line 1. After <Esc>, j moves to line 2 and A jumps to its end no matter which column you were in.",
+    "techniques": [
+      {
+        "id": "append-at-end",
+        "label": "Append at end",
+        "pattern": "A",
+        "example": "A - insert at the end of the line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-03-08",
+    "title": "Comment out",
+    "description": "Start both lines with \"# \".",
+    "category": "ladder-03-line-edges",
+    "difficulty": "medium",
+    "startText": "x = 1\ny = 2",
+    "endText": "# x = 1\n# y = 2",
+    "parKeystrokes": 8,
+    "parSolution": "I# <Esc>jI# ",
+    "hint": "I types at the start of the text on the line. The same three keys work on every line - later you will learn . to repeat them with one key.",
+    "techniques": [
+      {
+        "id": "insert-at-start",
+        "label": "Insert at start",
+        "pattern": "I",
+        "example": "I - insert before the first non-blank"
+      }
+    ]
+  }
+]

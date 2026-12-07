@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ladder-09-01",
+    "title": "Change a word",
+    "description": "Make the fox fast.",
+    "category": "ladder-09-change-motion",
+    "difficulty": "medium",
+    "startText": "the slow fox",
+    "endText": "the fast fox",
+    "parKeystrokes": 7,
+    "parSolution": "wcwfast",
+    "hint": "cw deletes to the end of the word and starts insert mode. (Unlike dw, cw keeps the space after the word.)",
+    "techniques": [
+      {
+        "id": "change-word",
+        "label": "Change word",
+        "pattern": "cw",
+        "example": "cw - change to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-02",
+    "title": "Change to the end",
+    "description": "Set the status to done.",
+    "category": "ladder-09-change-motion",
+    "difficulty": "medium",
+    "startText": "status = pending",
+    "endText": "status = done",
+    "parKeystrokes": 7,
+    "parSolution": "2WCdone",
+    "hint": "2W hops over \"status\" and \"=\". C (same as c$) changes from the cursor to the end of the line.",
+    "techniques": [
+      {
+        "id": "change-to-end",
+        "label": "Change to end",
+        "pattern": "C",
+        "example": "C - change to the end of the line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-03",
+    "title": "Change two words",
+    "description": "Replace \"old rusty\" with \"new\".",
+    "category": "ladder-09-change-motion",
+    "difficulty": "medium",
+    "startText": "the old rusty car runs",
+    "endText": "the new car runs",
+    "parKeystrokes": 7,
+    "parSolution": "wc2wnew",
+    "hint": "c2w changes two words in one operation.",
+    "techniques": [
+      {
+        "id": "change-two-words",
+        "label": "Change two words",
+        "pattern": "c2w",
+        "example": "c2w - change two words"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-04",
+    "title": "Change a number",
+    "description": "Use port 3000.",
+    "category": "ladder-09-change-motion",
+    "difficulty": "medium",
+    "startText": "port = 8080",
+    "endText": "port = 3000",
+    "parKeystrokes": 8,
+    "parSolution": "2Wcw3000",
+    "hint": "Numbers are words too, so cw replaces 8080 cleanly.",
+    "techniques": [
+      {
+        "id": "change-word",
+        "label": "Change word",
+        "pattern": "cw",
+        "example": "cw - change to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-05",
+    "title": "Change the rest of a word",
+    "description": "Make \"unhappy\" into \"unsure\".",
+    "category": "ladder-09-change-motion",
+    "difficulty": "medium",
+    "startText": "unhappy",
+    "endText": "unsure",
+    "parKeystrokes": 8,
+    "parSolution": "llcwsure",
+    "hint": "cw starts at the cursor, not at the start of the word. From the h it only changes \"happy\".",
+    "techniques": [
+      {
+        "id": "change-word",
+        "label": "Change word",
+        "pattern": "cw",
+        "example": "cw - change to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-06",
+    "title": "Rewrite a line",
+    "description": "Make line 1 say \"the dog\" and replace line 2 entirely.",
+    "category": "ladder-09-change-motion",
+    "difficulty": "hard",
+    "startText": "the cat\nwrong",
+    "endText": "the dog\nright",
+    "parKeystrokes": 15,
+    "parSolution": "wcwdog<Esc>jccright",
+    "hint": "After the first change, the cursor is mid-line. cc changes the whole current line wherever the cursor is - no need to go back to the start first.",
+    "techniques": [
+      {
+        "id": "change-line",
+        "label": "Change line",
+        "pattern": "cc",
+        "example": "cc - change the whole line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-09-07",
+    "title": "Two changes",
+    "description": "Make both colors green.",
+    "category": "ladder-09-change-motion",
+    "difficulty": "hard",
+    "startText": "color: red\ncolor: blue",
+    "endText": "color: green\ncolor: green",
+    "parKeystrokes": 18,
+    "parSolution": "Wcwgreen<Esc>jbcwgreen",
+    "hint": "W hops past \"color:\" (w would stop on the colon). Change the value, then j and b put you on the start of \"blue\". Typing the change twice is the long way - the dot command, a few stages later, shortens it.",
+    "techniques": [
+      {
+        "id": "change-word",
+        "label": "Change word",
+        "pattern": "cw",
+        "example": "cw - change to the end of the word"
+      }
+    ]
+  }
+]

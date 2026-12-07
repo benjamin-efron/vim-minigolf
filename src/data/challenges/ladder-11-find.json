@@ -1,0 +1,168 @@
+[
+  {
+    "id": "ladder-11-01",
+    "title": "Find a character",
+    "description": "Remove the dollar sign.",
+    "category": "ladder-11-find",
+    "difficulty": "medium",
+    "startText": "price: $45",
+    "endText": "price: 45",
+    "parKeystrokes": 3,
+    "parSolution": "f$x",
+    "hint": "f$ jumps forward onto the next $ on the line. f + any character is the fastest way to move within a line.",
+    "techniques": [
+      {
+        "id": "find",
+        "label": "Find",
+        "pattern": "f",
+        "example": "f - jump onto a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-02",
+    "title": "Find then append",
+    "description": "Add a comma after Hello.",
+    "category": "ladder-11-find",
+    "difficulty": "medium",
+    "startText": "Hello world",
+    "endText": "Hello, world",
+    "parKeystrokes": 4,
+    "parSolution": "foa,",
+    "hint": "fo lands on the o at the end of \"Hello\". a appends the comma after it.",
+    "techniques": [
+      {
+        "id": "find",
+        "label": "Find",
+        "pattern": "f",
+        "example": "f - jump onto a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-03",
+    "title": "Repeat the find",
+    "description": "Turn the dots into spaces.",
+    "category": "ladder-11-find",
+    "difficulty": "medium",
+    "startText": "file.name.txt",
+    "endText": "file name txt",
+    "parKeystrokes": 7,
+    "parSolution": "f.r ;r ",
+    "hint": "; repeats the last f in the same direction. So f. r<space> fixes the first dot and ; jumps to the second one.",
+    "techniques": [
+      {
+        "id": "repeat-find",
+        "label": "Repeat find",
+        "pattern": ";",
+        "example": "; - repeat the last f/t"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-04",
+    "title": "Stop before",
+    "description": "Delete the character just before the semicolon.",
+    "category": "ladder-11-find",
+    "difficulty": "medium",
+    "startText": "abc;def",
+    "endText": "ab;def",
+    "parKeystrokes": 3,
+    "parSolution": "t;x",
+    "hint": "t; (\"till\") stops one character before the ;.",
+    "techniques": [
+      {
+        "id": "till",
+        "label": "Till",
+        "pattern": "t",
+        "example": "t - jump to just before a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-05",
+    "title": "Find backwards",
+    "description": "Remove the last slash.",
+    "category": "ladder-11-find",
+    "difficulty": "medium",
+    "startText": "path/to/file",
+    "endText": "path/tofile",
+    "parKeystrokes": 4,
+    "parSolution": "$F/x",
+    "hint": "F is f in reverse: it searches backwards from the cursor.",
+    "techniques": [
+      {
+        "id": "find-backwards",
+        "label": "Find backwards",
+        "pattern": "F",
+        "example": "F - jump back onto a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-06",
+    "title": "Third slash",
+    "description": "Remove the third slash.",
+    "category": "ladder-11-find",
+    "difficulty": "hard",
+    "startText": "a/b/c/d",
+    "endText": "a/b/cd",
+    "parKeystrokes": 4,
+    "parSolution": "3f/x",
+    "hint": "A count picks the nth match: 3f/ jumps to the third slash.",
+    "techniques": [
+      {
+        "id": "counted-find",
+        "label": "Counted find",
+        "pattern": "3f",
+        "example": "3f - jump to the third match"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-07",
+    "title": "Date format",
+    "description": "Use a slash after the year.",
+    "category": "ladder-11-find",
+    "difficulty": "hard",
+    "startText": "2024-01-15",
+    "endText": "2024/01-15",
+    "parKeystrokes": 4,
+    "parSolution": "f-r/",
+    "hint": "f- then r/ replaces the dash.",
+    "techniques": [
+      {
+        "id": "find",
+        "label": "Find",
+        "pattern": "f",
+        "example": "f - jump onto a character"
+      },
+      {
+        "id": "replace",
+        "label": "Replace",
+        "pattern": "r",
+        "example": "r - replace one character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-11-08",
+    "title": "Both dashes",
+    "description": "Use slashes throughout.",
+    "category": "ladder-11-find",
+    "difficulty": "hard",
+    "startText": "2024-01-15",
+    "endText": "2024/01/15",
+    "parKeystrokes": 7,
+    "parSolution": "f-r/;r/",
+    "hint": "After the first fix, ; jumps to the next dash.",
+    "techniques": [
+      {
+        "id": "repeat-find",
+        "label": "Repeat find",
+        "pattern": ";",
+        "example": "; - repeat the last f/t"
+      }
+    ]
+  }
+]

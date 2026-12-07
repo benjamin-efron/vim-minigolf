@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-01-01",
+    "title": "Delete under the cursor",
+    "description": "Remove the doubled first letter.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "easy",
+    "startText": "ggood morning",
+    "endText": "good morning",
+    "parKeystrokes": 1,
+    "parSolution": "x",
+    "hint": "x deletes the single character under the cursor. The cursor starts on the very first character, so no movement is needed. The level finishes the moment the text matches.",
+    "techniques": [
+      {
+        "id": "delete-a-character",
+        "label": "Delete a character",
+        "pattern": "x",
+        "example": "x - delete the character under the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-02",
+    "title": "One step right",
+    "description": "Remove the extra a.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "easy",
+    "startText": "caat",
+    "endText": "cat",
+    "parKeystrokes": 2,
+    "parSolution": "lx",
+    "hint": "l moves one character right (it is the rightmost of h j k l on the home row). Then x deletes what is under the cursor.",
+    "techniques": [
+      {
+        "id": "move-right",
+        "label": "Move right",
+        "pattern": "l",
+        "example": "l - move one character right"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-03",
+    "title": "A few steps right",
+    "description": "Remove the doubled g at the end.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "easy",
+    "startText": "frogg",
+    "endText": "frog",
+    "parKeystrokes": 4,
+    "parSolution": "lllx",
+    "hint": "Each l is one step right. Three steps land on the first g. Deleting either g gives the same word, so you do not need the fourth step.",
+    "techniques": [
+      {
+        "id": "move-right",
+        "label": "Move right",
+        "pattern": "l",
+        "example": "l - move one character right"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-04",
+    "title": "Down a line",
+    "description": "Fix the typo on the second line.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "easy",
+    "startText": "one\ntwwo",
+    "endText": "one\ntwo",
+    "parKeystrokes": 3,
+    "parSolution": "jlx",
+    "hint": "j moves down one line (think of j as a hook pointing down). The cursor keeps its column, so you land on the t and one l reaches the extra w.",
+    "techniques": [
+      {
+        "id": "move-down",
+        "label": "Move down",
+        "pattern": "j",
+        "example": "j - move down one line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-05",
+    "title": "Down two lines",
+    "description": "Remove the doubled u.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "easy",
+    "startText": "red\ngreen\nbluue",
+    "endText": "red\ngreen\nblue",
+    "parKeystrokes": 5,
+    "parSolution": "jjllx",
+    "hint": "Two j presses go down two lines. Then two l steps reach a u. Vim never cares which of two identical letters you delete.",
+    "techniques": [
+      {
+        "id": "move-down",
+        "label": "Move down",
+        "pattern": "j",
+        "example": "j - move down one line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-06",
+    "title": "Nearer one first",
+    "description": "Remove both # marks. The order you fix them in matters.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "medium",
+    "startText": "wor#ld\n#hello",
+    "endText": "world\nhello",
+    "parKeystrokes": 7,
+    "parSolution": "jxklllx",
+    "hint": "The # on line 2 is right below the cursor: jx fixes it. Then k moves up a line (k is the key that points up) and three l steps reach the other #. Doing the top one first would leave you further away.",
+    "techniques": [
+      {
+        "id": "move-up",
+        "label": "Move up",
+        "pattern": "k",
+        "example": "k - move up one line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-07",
+    "title": "Two in a row",
+    "description": "Remove both exclamation marks.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "medium",
+    "startText": "fig!!",
+    "endText": "fig",
+    "parKeystrokes": 5,
+    "parSolution": "lllxx",
+    "hint": "After x the next character slides under the cursor, so pressing x again deletes it too. No need to move between them.",
+    "techniques": [
+      {
+        "id": "repeat-x",
+        "label": "Repeat x",
+        "pattern": "xx",
+        "example": "xx - x again deletes the next character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-01-08",
+    "title": "Bottom right",
+    "description": "Remove the stray dot.",
+    "category": "ladder-01-hjkl",
+    "difficulty": "medium",
+    "startText": "cats\ndogs.\nowls",
+    "endText": "cats\ndogs\nowls",
+    "parKeystrokes": 6,
+    "parSolution": "jllllx",
+    "hint": "j then l four times. Four of the same key in a row is a sign a count would help - that comes a few stages from now.",
+    "techniques": [
+      {
+        "id": "move-down",
+        "label": "Move down",
+        "pattern": "j",
+        "example": "j - move down one line"
+      }
+    ]
+  }
+]

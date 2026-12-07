@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-18-01",
+    "title": "Uppercase a word",
+    "description": "Shout the protocol name.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "use the http protocol",
+    "endText": "use the HTTP protocol",
+    "parKeystrokes": 6,
+    "parSolution": "2wgUiw",
+    "hint": "gU is an operator: gUiw uppercases the word under the cursor.",
+    "techniques": [
+      {
+        "id": "uppercase",
+        "label": "Uppercase",
+        "pattern": "gU",
+        "example": "gU - uppercase over a motion"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-02",
+    "title": "Lowercase two words",
+    "description": "Stop shouting.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "STOP SHOUTING please",
+    "endText": "stop shouting please",
+    "parKeystrokes": 4,
+    "parSolution": "gu2e",
+    "hint": "gu lowercases. 2e covers the first two words.",
+    "techniques": [
+      {
+        "id": "lowercase",
+        "label": "Lowercase",
+        "pattern": "gu",
+        "example": "gu - lowercase over a motion"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-03",
+    "title": "Toggle a line",
+    "description": "Fix the inverted caps.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "hELLO wORLD",
+    "endText": "Hello World",
+    "parKeystrokes": 3,
+    "parSolution": "g~$",
+    "hint": "g~ toggles case over a motion. $ covers the rest of the line.",
+    "techniques": [
+      {
+        "id": "toggle-case",
+        "label": "Toggle case",
+        "pattern": "g~",
+        "example": "g~ - toggle case over a motion"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-04",
+    "title": "Increment",
+    "description": "Bump the version.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "version = 1",
+    "endText": "version = 2",
+    "parKeystrokes": 1,
+    "parSolution": "<C-a>",
+    "hint": "<C-a> adds 1 to the next number on the line. You do not even need to move to it.",
+    "techniques": [
+      {
+        "id": "increment",
+        "label": "Increment",
+        "pattern": "<C-a>",
+        "example": "<C-a> - add one to a number"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-05",
+    "title": "Add seven",
+    "description": "Raise the retry count to 10.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "retries = 3",
+    "endText": "retries = 10",
+    "parKeystrokes": 2,
+    "parSolution": "7<C-a>",
+    "hint": "A count adds that much: 7<C-a> turns 3 into 10.",
+    "techniques": [
+      {
+        "id": "increment",
+        "label": "Increment",
+        "pattern": "<C-a>",
+        "example": "<C-a> - add to a number"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-06",
+    "title": "Decrement two",
+    "description": "Lower both values by one.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "x = 10\ny = 10",
+    "endText": "x = 9\ny = 9",
+    "parKeystrokes": 3,
+    "parSolution": "<C-x>j<C-x>",
+    "hint": "<C-x> subtracts. After the first, the cursor is on the number, so j lands on the second one.",
+    "techniques": [
+      {
+        "id": "decrement",
+        "label": "Decrement",
+        "pattern": "<C-x>",
+        "example": "<C-x> - subtract one from a number"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-07",
+    "title": "Number a list",
+    "description": "Fix the numbering.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "1. a\n1. b\n1. c",
+    "endText": "1. a\n2. b\n3. c",
+    "parKeystrokes": 5,
+    "parSolution": "j<C-a>j2<C-a>",
+    "hint": "Line 2 needs +1, line 3 needs +2.",
+    "techniques": [
+      {
+        "id": "increment",
+        "label": "Increment",
+        "pattern": "<C-a>",
+        "example": "<C-a> - add to a number"
+      }
+    ]
+  },
+  {
+    "id": "ladder-18-08",
+    "title": "Constant case",
+    "description": "Uppercase the constant name.",
+    "category": "ladder-18-case-numbers",
+    "difficulty": "hard",
+    "startText": "const max_size = 1",
+    "endText": "const MAX_SIZE = 1",
+    "parKeystrokes": 5,
+    "parSolution": "wgUiw",
+    "hint": "Underscores are part of a word, so iw covers all of \"max_size\".",
+    "techniques": [
+      {
+        "id": "uppercase",
+        "label": "Uppercase",
+        "pattern": "gU",
+        "example": "gU - uppercase over a motion"
+      }
+    ]
+  }
+]
