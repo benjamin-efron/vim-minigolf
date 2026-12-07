@@ -9,6 +9,7 @@ npm install
 npm run dev        # play locally
 npm run validate   # check every level (add -- --vim to cross-check in real Vim)
 npm run build      # typecheck + production build
+npm run screenshots  # screenshot the built app with Playwright (needs `npx playwright install chromium` once)
 ```
 
 ## What's in it
@@ -44,3 +45,20 @@ Levels live in `src/data/challenges/*.json`. Ladder stages are listed in
 - `npm run validate` replays every `parSolution` in the same editor engine the app uses (headless,
   through jsdom) and fails if it doesn't reach `endText` in exactly `parKeystrokes` keys.
 - `techniques[].pattern` is a regex tested against the player's keys, for the post-solve checklist.
+
+## PR screenshots
+
+Every pull request gets a comment with desktop screenshots of the app, taken by Playwright. The workflow (`.github/workflows/pr-screenshots.yml`) screenshots both
+the PR and its base branch and compares them file by file: changed and new screens are shown first,
+with the old version under "Before", and unchanged ones are folded away. The comment is updated on
+every push, so there is only ever one.
+
+- The screens are listed in `e2e/screenshots.spec.ts`. Add an entry there to cover a new page or
+  state; its `name` becomes the file name that the comparison matches on.
+- A screen fails if it can't reach its state or the page logs a console error. The comment then
+  lists that screen first, with the reason and a screenshot of the page as it was, and the check
+  goes red.
+- Images are pushed to the `pr-screenshots` branch (one `pr-N` folder per open PR, removed when the
+  PR closes) so the comment can show them inline, including in the GitHub mobile app. They're also
+  attached to each workflow run as an artifact.
+- Run it locally with `npm run build && npm run screenshots`; images land in `screenshots/`.
