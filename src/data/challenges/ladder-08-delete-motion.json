@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-08-01",
+    "title": "Delete a word",
+    "description": "Remove one \"very\".",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "medium",
+    "startText": "very very good",
+    "endText": "very good",
+    "parKeystrokes": 2,
+    "parSolution": "dw",
+    "hint": "d + w = delete from the cursor to the start of the next word, including the space. Operator + motion is the core grammar of Vim.",
+    "techniques": [
+      {
+        "id": "delete-word",
+        "label": "Delete word",
+        "pattern": "dw",
+        "example": "dw - delete to the next word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-02",
+    "title": "Delete to word end",
+    "description": "Make \"running\" into \"run\".",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "medium",
+    "startText": "running fast",
+    "endText": "run fast",
+    "parKeystrokes": 4,
+    "parSolution": "3lde",
+    "hint": "de deletes from the cursor to the end of the word, but keeps the space after it. Here it removes \"ning\".",
+    "techniques": [
+      {
+        "id": "delete-to-word-end",
+        "label": "Delete to word end",
+        "pattern": "de",
+        "example": "de - delete to the end of the word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-03",
+    "title": "Delete to the end",
+    "description": "Remove the trailing comment and the space before it.",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "medium",
+    "startText": "keep this // remove this",
+    "endText": "keep this",
+    "parKeystrokes": 4,
+    "parSolution": "eelD",
+    "hint": "e twice lands on the end of \"this\", l steps onto the space. D (same as d$) deletes from the cursor to the end of the line.",
+    "techniques": [
+      {
+        "id": "delete-to-end",
+        "label": "Delete to end",
+        "pattern": "D",
+        "example": "D - delete to the end of the line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-04",
+    "title": "Delete down",
+    "description": "Remove the two middle lines.",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "medium",
+    "startText": "keep\ndrop\ndrop\nkeep",
+    "endText": "keep\nkeep",
+    "parKeystrokes": 3,
+    "parSolution": "jdj",
+    "hint": "dj deletes the current line and the one below it. Vertical motions make d work on whole lines.",
+    "techniques": [
+      {
+        "id": "delete-down",
+        "label": "Delete down",
+        "pattern": "dj",
+        "example": "dj - delete this line and the next"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-05",
+    "title": "Delete two words",
+    "description": "Remove the repeated \"the\".",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "medium",
+    "startText": "the the the end",
+    "endText": "the end",
+    "parKeystrokes": 3,
+    "parSolution": "d2w",
+    "hint": "d2w = delete two words. The count can sit between the operator and the motion.",
+    "techniques": [
+      {
+        "id": "delete-two-words",
+        "label": "Delete two words",
+        "pattern": "d2w",
+        "example": "d2w - delete two words"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-06",
+    "title": "Middle word",
+    "description": "Remove one \"really\".",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "hard",
+    "startText": "I really really like vim",
+    "endText": "I really like vim",
+    "parKeystrokes": 3,
+    "parSolution": "wdw",
+    "hint": "Move to the word with w, then dw deletes it together with its trailing space.",
+    "techniques": [
+      {
+        "id": "delete-word",
+        "label": "Delete word",
+        "pattern": "dw",
+        "example": "dw - delete to the next word"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-07",
+    "title": "Middle words",
+    "description": "Make it \"the dog\".",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "hard",
+    "startText": "the very big dog",
+    "endText": "the dog",
+    "parKeystrokes": 4,
+    "parSolution": "wd2w",
+    "hint": "w onto \"very\", then d2w removes \"very big \".",
+    "techniques": [
+      {
+        "id": "delete-two-words",
+        "label": "Delete two words",
+        "pattern": "d2w",
+        "example": "d2w - delete two words"
+      }
+    ]
+  },
+  {
+    "id": "ladder-08-08",
+    "title": "Strip two comments",
+    "description": "Remove the trailing \" # todo\" from both lines.",
+    "category": "ladder-08-delete-motion",
+    "difficulty": "hard",
+    "startText": "name: Alice # todo\nage: 30 # todo",
+    "endText": "name: Alice\nage: 30",
+    "parKeystrokes": 9,
+    "parSolution": "2ElDjhhhD",
+    "hint": "2E reaches the end of \"Alice\", l steps onto the space, D clears the rest. j keeps your column, so three h steps reach the space before # on line 2.",
+    "techniques": [
+      {
+        "id": "delete-to-end",
+        "label": "Delete to end",
+        "pattern": "D",
+        "example": "D - delete to the end of the line"
+      }
+    ]
+  }
+]

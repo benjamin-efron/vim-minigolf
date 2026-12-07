@@ -1,0 +1,182 @@
+[
+  {
+    "id": "ladder-13-01",
+    "title": "Change inside quotes",
+    "description": "Change the string to \"new\".",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "name = \"old\"",
+    "endText": "name = \"new\"",
+    "parKeystrokes": 8,
+    "parSolution": "f\"ci\"new",
+    "hint": "ci\" = change inside double quotes. It works from anywhere inside or on the quotes, and leaves the quotes in place.",
+    "techniques": [
+      {
+        "id": "change-inside-quotes",
+        "label": "Change inside quotes",
+        "pattern": "ci\"",
+        "example": "ci\" - change the text between quotes"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-02",
+    "title": "Empty the parentheses",
+    "description": "Remove all arguments.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "call(a, b, c)",
+    "endText": "call()",
+    "parKeystrokes": 5,
+    "parSolution": "f(di(",
+    "hint": "di( deletes everything between the matching parentheses.",
+    "techniques": [
+      {
+        "id": "delete-inside-parens",
+        "label": "Delete inside parens",
+        "pattern": "di\\(",
+        "example": "di( - delete the text between parentheses"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-03",
+    "title": "Delete around parentheses",
+    "description": "Remove the call, keep the name.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "foo(bar)",
+    "endText": "foo",
+    "parKeystrokes": 5,
+    "parSolution": "f(da(",
+    "hint": "da( (\"around\") deletes the parentheses too.",
+    "techniques": [
+      {
+        "id": "delete-around-parens",
+        "label": "Delete around parens",
+        "pattern": "da\\(",
+        "example": "da( - delete the parentheses and their contents"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-04",
+    "title": "Change inside braces",
+    "description": "Replace the body with \" ok \".",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "fn() { old(); }",
+    "endText": "fn() { ok }",
+    "parKeystrokes": 9,
+    "parSolution": "f{ci{ ok ",
+    "hint": "ci{ changes the contents of the braces. Nested parentheses inside do not confuse it.",
+    "techniques": [
+      {
+        "id": "change-inside-braces",
+        "label": "Change inside braces",
+        "pattern": "ci\\{",
+        "example": "ci{ - change the text between braces"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-05",
+    "title": "Change inside brackets",
+    "description": "Replace the list with a single 9.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "arr = [1, 2, 3]",
+    "endText": "arr = [9]",
+    "parKeystrokes": 6,
+    "parSolution": "f[ci[9",
+    "hint": "ci[ works the same way for square brackets.",
+    "techniques": [
+      {
+        "id": "change-inside-brackets",
+        "label": "Change inside brackets",
+        "pattern": "ci\\[",
+        "example": "ci[ - change the text between brackets"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-06",
+    "title": "Delete a word, around",
+    "description": "Remove the last word.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "medium",
+    "startText": "Remove the last word please",
+    "endText": "Remove the last word",
+    "parKeystrokes": 4,
+    "parSolution": "$daw",
+    "hint": "daw (\"a word\") deletes the word plus the space next to it, so no double space is left behind.",
+    "techniques": [
+      {
+        "id": "delete-a-word",
+        "label": "Delete a word",
+        "pattern": "daw",
+        "example": "daw - delete the word and its space"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-07",
+    "title": "Single quotes",
+    "description": "Change the value to xyz.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "hard",
+    "startText": "x = 'abc'",
+    "endText": "x = 'xyz'",
+    "parKeystrokes": 8,
+    "parSolution": "f'ci'xyz",
+    "hint": "ci' is the single-quote version.",
+    "techniques": [
+      {
+        "id": "change-inside-single-quotes",
+        "label": "Change inside single quotes",
+        "pattern": "ci'",
+        "example": "ci' - change the text between single quotes"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-08",
+    "title": "Delete a paragraph",
+    "description": "Remove the first paragraph and the blank line after it.",
+    "category": "ladder-13-text-objects",
+    "difficulty": "hard",
+    "startText": "para one\nstill one\n\npara two",
+    "endText": "para two",
+    "parKeystrokes": 3,
+    "parSolution": "dap",
+    "hint": "ap = \"a paragraph\": the block of lines plus the blank line after it.",
+    "techniques": [
+      {
+        "id": "delete-a-paragraph",
+        "label": "Delete a paragraph",
+        "pattern": "dap",
+        "example": "dap - delete the paragraph and its trailing blank line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-13-09",
+    "title": "Change inside a word",
+    "description": "Replace the middle word with \"fun\".",
+    "category": "ladder-13-text-objects",
+    "difficulty": "hard",
+    "startText": "vim is hard today",
+    "endText": "vim is fun today",
+    "parKeystrokes": 8,
+    "parSolution": "fhciwfun",
+    "hint": "fh lands in the middle of \"hard\". ciw changes the whole word no matter where in it the cursor is - that is the advantage over cw.",
+    "techniques": [
+      {
+        "id": "change-inside-word",
+        "label": "Change inside word",
+        "pattern": "ciw",
+        "example": "ciw - change the whole word under the cursor"
+      }
+    ]
+  }
+]

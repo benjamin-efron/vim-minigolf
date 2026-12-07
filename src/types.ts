@@ -21,9 +21,14 @@ export interface Challenge {
   hint?: string
   /** Techniques this challenge is designed to exercise, used for post-solve feedback. */
   techniques?: Technique[]
+  /**
+   * One key sequence (vim notation, e.g. "wcwfast") that reaches the target in exactly
+   * parKeystrokes presses. Shown after a solve and replayed by `npm run validate`.
+   */
+  parSolution?: string
 }
 
-export type CategoryKind = 'course' | 'drill'
+export type CategoryKind = 'course' | 'drill' | 'ladder'
 
 export interface CategoryMeta {
   id: string

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ladder-20-01",
+    "title": "Count up with a macro",
+    "description": "Make lines id 1 through id 5.",
+    "category": "ladder-20-macros",
+    "difficulty": "hard",
+    "startText": "id 1",
+    "endText": "id 1\nid 2\nid 3\nid 4\nid 5",
+    "parKeystrokes": 10,
+    "parSolution": "qayyp<C-a>q3@a",
+    "hint": "qa starts recording into register a. yyp duplicates the line and <C-a> bumps the number. q stops recording. 3@a replays it three times.",
+    "techniques": [
+      {
+        "id": "record-macro",
+        "label": "Record macro",
+        "pattern": "qa",
+        "example": "qa - record keys into register a"
+      },
+      {
+        "id": "play-macro",
+        "label": "Play macro",
+        "pattern": "@a",
+        "example": "@a - replay register a"
+      }
+    ]
+  },
+  {
+    "id": "ladder-20-02",
+    "title": "Wrap each line",
+    "description": "Put angle brackets around each word.",
+    "category": "ladder-20-macros",
+    "difficulty": "hard",
+    "startText": "apple\npear",
+    "endText": "<apple>\n<pear>",
+    "parKeystrokes": 12,
+    "parSolution": "qaI<<Esc>A><Esc>jq@a",
+    "hint": "Two separate inserts on each line: the dot command can only repeat one of them, but a macro replays the whole sequence.",
+    "techniques": [
+      {
+        "id": "record-macro",
+        "label": "Record macro",
+        "pattern": "qa",
+        "example": "qa - record keys into register a"
+      }
+    ]
+  },
+  {
+    "id": "ladder-20-03",
+    "title": "Swap the names",
+    "description": "Make each line \"Last, First\".",
+    "category": "ladder-20-macros",
+    "difficulty": "hard",
+    "startText": "John Smith\nJane Doe\nMax Power",
+    "endText": "Smith, John\nDoe, Jane\nPower, Max",
+    "parKeystrokes": 16,
+    "parSolution": "qadwA, <Esc>pxj0q2@a",
+    "hint": "Record on line 1: dw cuts the first name, A, adds \", \" at the end, p puts the name back, x removes its trailing space, j0 moves to the next line. Then 2@a does the rest.",
+    "techniques": [
+      {
+        "id": "record-macro",
+        "label": "Record macro",
+        "pattern": "qa",
+        "example": "qa - record keys into register a"
+      },
+      {
+        "id": "play-macro-twice",
+        "label": "Play macro twice",
+        "pattern": "2@a",
+        "example": "2@a - replay register a twice"
+      }
+    ]
+  },
+  {
+    "id": "ladder-20-04",
+    "title": "Keep a line in a register",
+    "description": "Repeat the title at the bottom after deleting the draft line.",
+    "category": "ladder-20-macros",
+    "difficulty": "hard",
+    "startText": "TITLE\ndraft\nbody",
+    "endText": "TITLE\nbody\nTITLE",
+    "parKeystrokes": 11,
+    "parSolution": "\"ayyjddG\"ap",
+    "hint": "\"a before yy stores the line in register a, so the later dd cannot overwrite it. \"ap puts register a.",
+    "techniques": [
+      {
+        "id": "named-register",
+        "label": "Named register",
+        "pattern": "\"a",
+        "example": "\"a - use register a"
+      }
+    ]
+  },
+  {
+    "id": "ladder-20-05",
+    "title": "Replay the last macro",
+    "description": "Prefix each line with its tag.",
+    "category": "ladder-20-macros",
+    "difficulty": "hard",
+    "startText": "one\ntwo\nthree",
+    "endText": "-> one\n-> two\n-> three",
+    "parKeystrokes": 13,
+    "parSolution": "qaI-> <Esc>jq@a@@",
+    "hint": "@@ replays whichever macro you ran last, which is handy when you are stepping through lines one at a time.",
+    "techniques": [
+      {
+        "id": "repeat-macro",
+        "label": "Repeat macro",
+        "pattern": "@@",
+        "example": "@@ - replay the last macro"
+      }
+    ]
+  }
+]

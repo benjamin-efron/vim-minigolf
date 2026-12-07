@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ladder-19-01",
+    "title": "Every match on the line",
+    "description": "Swap the cats for dogs.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "the cat and the cat",
+    "endText": "the dog and the dog",
+    "parKeystrokes": 13,
+    "parSolution": ":s/cat/dog/g<CR>",
+    "hint": ":s/old/new/ replaces the first match on the current line. The g flag (\"global\") replaces every match on the line.",
+    "techniques": [
+      {
+        "id": "substitute",
+        "label": "Substitute",
+        "pattern": ":s",
+        "example": ":s - replace text with :s"
+      }
+    ]
+  },
+  {
+    "id": "ladder-19-02",
+    "title": "Whole file",
+    "description": "Rename foo to baz everywhere.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "foo = 1\nbar = foo\nfoo()",
+    "endText": "baz = 1\nbar = baz\nbaz()",
+    "parKeystrokes": 13,
+    "parSolution": ":%s/foo/baz/<CR>",
+    "hint": "% is a range meaning \"every line\". Each line here has only one foo, so no g flag is needed.",
+    "techniques": [
+      {
+        "id": "substitute-everywhere",
+        "label": "Substitute everywhere",
+        "pattern": ":%s",
+        "example": ":%s - replace on every line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-19-03",
+    "title": "Delete a character everywhere",
+    "description": "Remove the commas.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "a, b, c, d",
+    "endText": "a b c d",
+    "parKeystrokes": 8,
+    "parSolution": ":s/,//g<CR>",
+    "hint": "An empty replacement deletes the matches.",
+    "techniques": [
+      {
+        "id": "substitute",
+        "label": "Substitute",
+        "pattern": ":s",
+        "example": ":s - replace text with :s"
+      }
+    ]
+  },
+  {
+    "id": "ladder-19-04",
+    "title": "A line range",
+    "description": "Change only lines 2 and 3.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "item: x\nitem: x\nitem: x\nitem: x",
+    "endText": "item: x\nitem: y\nitem: y\nitem: x",
+    "parKeystrokes": 11,
+    "parSolution": ":2,3s/x/y/<CR>",
+    "hint": "A range like 2,3 before s limits it to those lines.",
+    "techniques": [
+      {
+        "id": "ranged-substitute",
+        "label": "Ranged substitute",
+        "pattern": ":2,3s",
+        "example": ":2,3s - replace on a range of lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-19-05",
+    "title": "Rename a variable",
+    "description": "Rename tmp to total throughout.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "let tmp = 0\nfor x in xs:\n  tmp = tmp + x\nprint(tmp)",
+    "endText": "let total = 0\nfor x in xs:\n  total = total + x\nprint(total)",
+    "parKeystrokes": 16,
+    "parSolution": ":%s/tmp/total/g<CR>",
+    "hint": "Line 3 has two matches, so this one needs both % and g.",
+    "techniques": [
+      {
+        "id": "substitute-everywhere",
+        "label": "Substitute everywhere",
+        "pattern": ":%s",
+        "example": ":%s - replace on every line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-19-06",
+    "title": "Selected lines only",
+    "description": "Indent only the middle two lines with two spaces.",
+    "category": "ladder-19-substitute",
+    "difficulty": "hard",
+    "startText": "top\na\nb\nbottom",
+    "endText": "top\n  a\n  b\nbottom",
+    "parKeystrokes": 12,
+    "parSolution": "jVj:s/^/  /<CR>",
+    "hint": "Select lines with V, then : fills in the range. ^ matches the start of each line.",
+    "techniques": [
+      {
+        "id": "substitute",
+        "label": "Substitute",
+        "pattern": ":s",
+        "example": ":s - replace text with :s"
+      }
+    ]
+  }
+]

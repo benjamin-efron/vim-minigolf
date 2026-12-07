@@ -434,3 +434,85 @@ a.challenge-row:hover {
 .success-text {
   color: #16a34a;
 }
+
+/* Skill ladder */
+.ladder-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.ladder-continue {
+  padding: 6px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.ladder-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  gap: 6px;
+}
+
+.ladder-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ladder-row:hover {
+  border-color: var(--accent-border);
+}
+
+.ladder-row-done {
+  opacity: 0.6;
+}
+
+.ladder-title {
+  font-weight: 600;
+}
+
+.ladder-description {
+  font-size: 13px;
+}
+
+.ladder-progress,
+.challenge-number {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.challenge-number {
+  min-width: 2ch;
+  text-align: right;
+}
+
+.next-stage-link {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+.par-route code {
+  font-family: var(--mono);
+}
+
+@media (max-width: 640px) {
+  .ladder-row {
+    grid-template-columns: 1fr auto;
+  }
+  .ladder-description {
+    display: none;
+  }
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "ladder-06-01",
+    "title": "Jump down five",
+    "description": "Delete the last line.",
+    "category": "ladder-06-counts",
+    "difficulty": "medium",
+    "startText": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6",
+    "endText": "line 1\nline 2\nline 3\nline 4\nline 5",
+    "parKeystrokes": 4,
+    "parSolution": "5jdd",
+    "hint": "5j = move down 5 lines. The line numbers in the gutter make counting easy: target line minus current line.",
+    "techniques": [
+      {
+        "id": "counted-motion",
+        "label": "Counted motion",
+        "pattern": "5j",
+        "example": "5j - move down five lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-02",
+    "title": "Count x",
+    "description": "Leave just one exclamation mark.",
+    "category": "ladder-06-counts",
+    "difficulty": "medium",
+    "startText": "Hello!!!!! world",
+    "endText": "Hello! world",
+    "parKeystrokes": 4,
+    "parSolution": "5l4x",
+    "hint": "5l moves five characters right, onto the first !. 4x deletes four characters at once.",
+    "techniques": [
+      {
+        "id": "counted-delete",
+        "label": "Counted delete",
+        "pattern": "4x",
+        "example": "4x - delete four characters"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-03",
+    "title": "Count words",
+    "description": "Add \"and \" before epsilon.",
+    "category": "ladder-06-counts",
+    "difficulty": "medium",
+    "startText": "alpha beta gamma delta epsilon",
+    "endText": "alpha beta gamma delta and epsilon",
+    "parKeystrokes": 7,
+    "parSolution": "4wiand ",
+    "hint": "4w hops four words at once. Count the words between you and the target.",
+    "techniques": [
+      {
+        "id": "counted-word-motion",
+        "label": "Counted word motion",
+        "pattern": "4w",
+        "example": "4w - hop four words"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-04",
+    "title": "Count lines",
+    "description": "Delete the four \"cut\" lines.",
+    "category": "ladder-06-counts",
+    "difficulty": "medium",
+    "startText": "keep\ncut\ncut\ncut\ncut\nkeep",
+    "endText": "keep\nkeep",
+    "parKeystrokes": 4,
+    "parSolution": "j4dd",
+    "hint": "4dd deletes four lines starting with the current one. The count goes before the operator.",
+    "techniques": [
+      {
+        "id": "counted-line-delete",
+        "label": "Counted line delete",
+        "pattern": "4dd",
+        "example": "4dd - delete four lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-05",
+    "title": "Up and down",
+    "description": "Fix the doubled m on line 8 and on line 3.",
+    "category": "ladder-06-counts",
+    "difficulty": "medium",
+    "startText": "item 1\nitem 2\nitemm 3\nitem 4\nitem 5\nitem 6\nitem 7\nitemm 8\nitem 9\nitem 10",
+    "endText": "item 1\nitem 2\nitem 3\nitem 4\nitem 5\nitem 6\nitem 7\nitem 8\nitem 9\nitem 10",
+    "parKeystrokes": 8,
+    "parSolution": "7j3lx5kx",
+    "hint": "7j goes from line 1 to line 8, 3l reaches the extra m, x deletes it. Then 5k goes back up five lines; the cursor kept its column, so x hits the other extra m.",
+    "techniques": [
+      {
+        "id": "counted-down",
+        "label": "Counted down",
+        "pattern": "7j",
+        "example": "7j - move down seven lines"
+      },
+      {
+        "id": "counted-up",
+        "label": "Counted up",
+        "pattern": "5k",
+        "example": "5k - move up five lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-06",
+    "title": "Count an insert",
+    "description": "Cheer three times.",
+    "category": "ladder-06-counts",
+    "difficulty": "hard",
+    "startText": "Go",
+    "endText": "Go team! team! team!",
+    "parKeystrokes": 9,
+    "parSolution": "3A team!<Esc>",
+    "hint": "A count before an insert repeats the typed text. The repeat happens when you press <Esc>, so here <Esc> is part of par.",
+    "techniques": [
+      {
+        "id": "counted-insert",
+        "label": "Counted insert",
+        "pattern": "3A",
+        "example": "3A - append the typed text three times"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-07",
+    "title": "Join with a count",
+    "description": "Put the list on one line.",
+    "category": "ladder-06-counts",
+    "difficulty": "hard",
+    "startText": "a,\nb,\nc,\nd",
+    "endText": "a, b, c, d",
+    "parKeystrokes": 2,
+    "parSolution": "4J",
+    "hint": "4J joins four lines into one.",
+    "techniques": [
+      {
+        "id": "counted-join",
+        "label": "Counted join",
+        "pattern": "4J",
+        "example": "4J - join four lines"
+      }
+    ]
+  },
+  {
+    "id": "ladder-06-08",
+    "title": "End of the fourth word",
+    "description": "Make \"four\" plural.",
+    "category": "ladder-06-counts",
+    "difficulty": "hard",
+    "startText": "one two three four",
+    "endText": "one two three fours",
+    "parKeystrokes": 4,
+    "parSolution": "4eas",
+    "hint": "4e jumps to the end of the fourth word.",
+    "techniques": [
+      {
+        "id": "counted-word-end",
+        "label": "Counted word end",
+        "pattern": "4e",
+        "example": "4e - jump to the end of the fourth word"
+      }
+    ]
+  }
+]

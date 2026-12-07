@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ladder-05-01",
+    "title": "Delete a line",
+    "description": "Remove the middle line.",
+    "category": "ladder-05-lines",
+    "difficulty": "easy",
+    "startText": "keep\ndelete me\nkeep",
+    "endText": "keep\nkeep",
+    "parKeystrokes": 3,
+    "parSolution": "jdd",
+    "hint": "dd deletes the whole line the cursor is on, wherever the cursor is in that line. Doubling an operator letter (dd, yy, cc) means \"this whole line\".",
+    "techniques": [
+      {
+        "id": "delete-line",
+        "label": "Delete line",
+        "pattern": "dd",
+        "example": "dd - delete the current line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-02",
+    "title": "Open below",
+    "description": "Add a second line.",
+    "category": "ladder-05-lines",
+    "difficulty": "easy",
+    "startText": "first",
+    "endText": "first\nsecond",
+    "parKeystrokes": 7,
+    "parSolution": "osecond",
+    "hint": "o opens a new line below and drops you into insert mode, no matter where the cursor is.",
+    "techniques": [
+      {
+        "id": "open-below",
+        "label": "Open below",
+        "pattern": "o",
+        "example": "o - open a new line below"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-03",
+    "title": "Open above",
+    "description": "Add a line above.",
+    "category": "ladder-05-lines",
+    "difficulty": "easy",
+    "startText": "second",
+    "endText": "first\nsecond",
+    "parKeystrokes": 6,
+    "parSolution": "Ofirst",
+    "hint": "O (capital) opens a new line above the cursor. Lowercase is below, uppercase is above - a common Vim pattern.",
+    "techniques": [
+      {
+        "id": "open-above",
+        "label": "Open above",
+        "pattern": "O",
+        "example": "O - open a new line above"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-04",
+    "title": "Join two lines",
+    "description": "Join the lines into one.",
+    "category": "ladder-05-lines",
+    "difficulty": "easy",
+    "startText": "hello\nworld",
+    "endText": "hello world",
+    "parKeystrokes": 1,
+    "parSolution": "J",
+    "hint": "J joins the next line onto this one with a single space between them.",
+    "techniques": [
+      {
+        "id": "join",
+        "label": "Join",
+        "pattern": "J",
+        "example": "J - join the next line onto this one"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-05",
+    "title": "Join a sentence",
+    "description": "Make it one sentence on one line.",
+    "category": "ladder-05-lines",
+    "difficulty": "easy",
+    "startText": "The quick\nbrown fox\njumps.",
+    "endText": "The quick brown fox jumps.",
+    "parKeystrokes": 2,
+    "parSolution": "JJ",
+    "hint": "Each J pulls one more line up. Two joins merge three lines.",
+    "techniques": [
+      {
+        "id": "join",
+        "label": "Join",
+        "pattern": "J",
+        "example": "J - join the next line onto this one"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-06",
+    "title": "Two lines out",
+    "description": "Remove lines b and c.",
+    "category": "ladder-05-lines",
+    "difficulty": "medium",
+    "startText": "a\nb\nc\nd",
+    "endText": "a\nd",
+    "parKeystrokes": 5,
+    "parSolution": "jdddd",
+    "hint": "After dd, the next line moves up under the cursor, so another dd deletes it. (A count can do both at once - next stage.)",
+    "techniques": [
+      {
+        "id": "delete-line",
+        "label": "Delete line",
+        "pattern": "dd",
+        "example": "dd - delete the current line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-07",
+    "title": "Fill the gap",
+    "description": "Add the missing step 2.",
+    "category": "ladder-05-lines",
+    "difficulty": "medium",
+    "startText": "1. eggs\n3. milk",
+    "endText": "1. eggs\n2. bread\n3. milk",
+    "parKeystrokes": 9,
+    "parSolution": "o2. bread",
+    "hint": "o opens a line below line 1, exactly where the missing item belongs.",
+    "techniques": [
+      {
+        "id": "open-below",
+        "label": "Open below",
+        "pattern": "o",
+        "example": "o - open a new line below"
+      }
+    ]
+  },
+  {
+    "id": "ladder-05-08",
+    "title": "Remove blank lines",
+    "description": "Delete the empty lines.",
+    "category": "ladder-05-lines",
+    "difficulty": "medium",
+    "startText": "a\n\nb\n\nc",
+    "endText": "a\nb\nc",
+    "parKeystrokes": 6,
+    "parSolution": "jddjdd",
+    "hint": "j onto the blank line, dd. The cursor is now on b, so j reaches the next blank line.",
+    "techniques": [
+      {
+        "id": "delete-line",
+        "label": "Delete line",
+        "pattern": "dd",
+        "example": "dd - delete the current line"
+      }
+    ]
+  }
+]

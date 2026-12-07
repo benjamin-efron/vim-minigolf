@@ -20,3 +20,10 @@ Notes from testing, not yet implemented.
    is awkward on someone's keyboard). Keep the tone/wording, but reconsider
    how confidently these are flagged as "wrong" versus "an option worth
    knowing about."
+
+4. **codemirror-vim leaves a trailing newline after some multi-line deletes.**
+   `dG`, `jdj` or `Vjd` that reach the last line of the file leave `"keep\n"` where real
+   Vim leaves `"keep"`, so a level whose natural solution does that can never match its
+   target. Also, `dd` on the last line followed by `P` puts an extra blank line. The ladder
+   avoids both; worth checking the older levels (they have no `parSolution` yet, so
+   `npm run validate` can't replay them).

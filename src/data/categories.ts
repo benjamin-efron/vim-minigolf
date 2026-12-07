@@ -1,4 +1,11 @@
 import type { CategoryMeta } from '../types'
+import ladderStages from './ladder.json'
+
+/** The skill ladder: numbered stages, one concept each, in the order they should be learned. */
+export const ladderCategories: CategoryMeta[] = ladderStages.map((stage) => ({
+  ...stage,
+  kind: 'ladder' as const,
+}))
 
 export const categories: CategoryMeta[] = [
   {
@@ -59,4 +66,5 @@ export const categories: CategoryMeta[] = [
     description: 'Record macros and use registers to repeat complex edits efficiently.',
     kind: 'drill',
   },
+  ...ladderCategories,
 ]

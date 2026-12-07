@@ -1,0 +1,148 @@
+[
+  {
+    "id": "ladder-10-01",
+    "title": "Duplicate a line",
+    "description": "Make a copy of the line.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "medium",
+    "startText": "row",
+    "endText": "row\nrow",
+    "parKeystrokes": 3,
+    "parSolution": "yyp",
+    "hint": "yy yanks the whole line. p puts a yanked line below the current one.",
+    "techniques": [
+      {
+        "id": "duplicate-line",
+        "label": "Duplicate line",
+        "pattern": "yyp",
+        "example": "yyp - yank the line and put it below"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-02",
+    "title": "Swap two lines",
+    "description": "Put the lines in order.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "medium",
+    "startText": "second\nfirst",
+    "endText": "first\nsecond",
+    "parKeystrokes": 3,
+    "parSolution": "ddp",
+    "hint": "dd deletes line 1 and keeps it in the register. The cursor lands on the next line, and p puts the deleted line below it.",
+    "techniques": [
+      {
+        "id": "swap-lines",
+        "label": "Swap lines",
+        "pattern": "ddp",
+        "example": "ddp - delete the line and put it below the next"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-03",
+    "title": "Copy a word",
+    "description": "Say hi twice.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "medium",
+    "startText": "hi there",
+    "endText": "hi hi there",
+    "parKeystrokes": 3,
+    "parSolution": "ywP",
+    "hint": "yw yanks \"hi \" (the word plus its space). P puts it before the cursor.",
+    "techniques": [
+      {
+        "id": "yank-word",
+        "label": "Yank word",
+        "pattern": "yw",
+        "example": "yw - yank to the next word"
+      },
+      {
+        "id": "put-before",
+        "label": "Put before",
+        "pattern": "P",
+        "example": "P - put before the cursor"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-04",
+    "title": "Two copies",
+    "description": "Make three copies of the line in total.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "medium",
+    "startText": "x",
+    "endText": "x\nx\nx",
+    "parKeystrokes": 4,
+    "parSolution": "yy2p",
+    "hint": "A count before p puts the text that many times.",
+    "techniques": [
+      {
+        "id": "counted-put",
+        "label": "Counted put",
+        "pattern": "2p",
+        "example": "2p - put twice"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-05",
+    "title": "Move a line down",
+    "description": "Move \"c\" to the bottom.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "medium",
+    "startText": "c\na\nb",
+    "endText": "a\nb\nc",
+    "parKeystrokes": 4,
+    "parSolution": "ddjp",
+    "hint": "dd removes \"c\" and the cursor lands on \"a\". j moves to \"b\", and p puts \"c\" below it.",
+    "techniques": [
+      {
+        "id": "delete-line",
+        "label": "Delete line",
+        "pattern": "dd",
+        "example": "dd - delete the line (it is kept for p)"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-06",
+    "title": "Copy to the end",
+    "description": "Repeat the header at the bottom.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "hard",
+    "startText": "header\nbody\nbody\nfooter",
+    "endText": "header\nbody\nbody\nfooter\nheader",
+    "parKeystrokes": 5,
+    "parSolution": "yy3jp",
+    "hint": "yy copies the header, 3j goes to the last line, p puts the copy below it.",
+    "techniques": [
+      {
+        "id": "yank-line",
+        "label": "Yank line",
+        "pattern": "yy",
+        "example": "yy - copy the whole line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-10-07",
+    "title": "Move a line to the top",
+    "description": "Put the letters in order.",
+    "category": "ladder-10-yank-put",
+    "difficulty": "hard",
+    "startText": "b\nc\na\nd",
+    "endText": "a\nb\nc\nd",
+    "parKeystrokes": 7,
+    "parSolution": "jjddggP",
+    "hint": "dd cuts the \"a\" line. gg jumps to the top, and P (capital) puts a line above the cursor, where p would put it below.",
+    "techniques": [
+      {
+        "id": "put-above",
+        "label": "Put above",
+        "pattern": "P",
+        "example": "P - put above the current line"
+      }
+    ]
+  }
+]

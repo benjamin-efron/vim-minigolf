@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ladder-12-01",
+    "title": "Delete till",
+    "description": "Empty the argument list.",
+    "category": "ladder-12-find-operators",
+    "difficulty": "medium",
+    "startText": "x = compute(a, b)",
+    "endText": "x = compute()",
+    "parKeystrokes": 5,
+    "parSolution": "fadt)",
+    "hint": "fa lands on the a inside the parentheses. dt) deletes up to, but not including, the closing parenthesis.",
+    "techniques": [
+      {
+        "id": "delete-till",
+        "label": "Delete till",
+        "pattern": "dt",
+        "example": "dt - delete up to a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-12-02",
+    "title": "Delete through",
+    "description": "Remove the prefix including its underscore.",
+    "category": "ladder-12-find-operators",
+    "difficulty": "medium",
+    "startText": "user_name_field",
+    "endText": "name_field",
+    "parKeystrokes": 3,
+    "parSolution": "df_",
+    "hint": "df_ deletes through the first underscore, inclusive. f includes the target character, t does not.",
+    "techniques": [
+      {
+        "id": "delete-through",
+        "label": "Delete through",
+        "pattern": "df",
+        "example": "df - delete through a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-12-03",
+    "title": "Change till",
+    "description": "Change \"first\" to \"last\".",
+    "category": "ladder-12-find-operators",
+    "difficulty": "medium",
+    "startText": "first_name = x",
+    "endText": "last_name = x",
+    "parKeystrokes": 7,
+    "parSolution": "ct_last",
+    "hint": "cw would change the whole \"first_name\" (underscores are part of words). ct_ changes only up to the underscore.",
+    "techniques": [
+      {
+        "id": "change-till",
+        "label": "Change till",
+        "pattern": "ct",
+        "example": "ct - change up to a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-12-04",
+    "title": "Change through",
+    "description": "Replace the parenthesized note with \"new\".",
+    "category": "ladder-12-find-operators",
+    "difficulty": "medium",
+    "startText": "(old) value",
+    "endText": "new value",
+    "parKeystrokes": 6,
+    "parSolution": "cf)new",
+    "hint": "cf) changes everything through the closing parenthesis.",
+    "techniques": [
+      {
+        "id": "change-through",
+        "label": "Change through",
+        "pattern": "cf",
+        "example": "cf - change through a character"
+      }
+    ]
+  },
+  {
+    "id": "ladder-12-05",
+    "title": "Through the third slash",
+    "description": "Keep only the file name.",
+    "category": "ladder-12-find-operators",
+    "difficulty": "hard",
+    "startText": "path/to/dir/file",
+    "endText": "file",
+    "parKeystrokes": 4,
+    "parSolution": "d3f/",
+    "hint": "Counts work with operator + find: d3f/ deletes through the third slash.",
+    "techniques": [
+      {
+        "id": "counted-delete-through",
+        "label": "Counted delete through",
+        "pattern": "d3f",
+        "example": "d3f - delete through the third match"
+      }
+    ]
+  },
+  {
+    "id": "ladder-12-06",
+    "title": "Drop the parenthetical",
+    "description": "Remove \"(note)\" and its extra space.",
+    "category": "ladder-12-find-operators",
+    "difficulty": "hard",
+    "startText": "keep (note) end",
+    "endText": "keep end",
+    "parKeystrokes": 6,
+    "parSolution": "f(df)x",
+    "hint": "f( then df) deletes the parenthetical. That leaves two spaces, and x removes one.",
+    "techniques": [
+      {
+        "id": "delete-through",
+        "label": "Delete through",
+        "pattern": "df",
+        "example": "df - delete through a character"
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ladder-14-01",
+    "title": "To the bottom",
+    "description": "Delete the last line.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "a\nb\nc\nd\ne\nremove",
+    "endText": "a\nb\nc\nd\ne",
+    "parKeystrokes": 3,
+    "parSolution": "Gdd",
+    "hint": "G jumps to the last line of the file.",
+    "techniques": [
+      {
+        "id": "last-line",
+        "label": "Last line",
+        "pattern": "G",
+        "example": "G - jump to the last line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-14-02",
+    "title": "Bottom then top",
+    "description": "Delete END and rename draft to final.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "draft\nline\nline\nline\nEND",
+    "endText": "final\nline\nline\nline",
+    "parKeystrokes": 12,
+    "parSolution": "Gddggcwfinal",
+    "hint": "G to the bottom, dd. Then gg jumps back to the first line.",
+    "techniques": [
+      {
+        "id": "first-line",
+        "label": "First line",
+        "pattern": "gg",
+        "example": "gg - jump to the first line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-14-03",
+    "title": "Go to a line number",
+    "description": "Fix line 7.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline seven\nline 8",
+    "endText": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8",
+    "parKeystrokes": 6,
+    "parSolution": "7Gwcw7",
+    "hint": "7G jumps straight to line 7. The number comes from the gutter.",
+    "techniques": [
+      {
+        "id": "go-to-line",
+        "label": "Go to line",
+        "pattern": "7G",
+        "example": "7G - jump to line 7"
+      }
+    ]
+  },
+  {
+    "id": "ladder-14-04",
+    "title": "Matching bracket",
+    "description": "Remove everything after the call.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "func(arg) rest",
+    "endText": "func(arg)",
+    "parKeystrokes": 5,
+    "parSolution": "f(%lD",
+    "hint": "% jumps from a bracket to its matching partner.",
+    "techniques": [
+      {
+        "id": "match-bracket",
+        "label": "Match bracket",
+        "pattern": "%",
+        "example": "% - jump to the matching bracket"
+      }
+    ]
+  },
+  {
+    "id": "ladder-14-05",
+    "title": "Next paragraph",
+    "description": "Add a heading in the blank line.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "first\nfirst\n\nsecond",
+    "endText": "first\nfirst\n\n## Two\nsecond",
+    "parKeystrokes": 8,
+    "parSolution": "}o## Two",
+    "hint": "} jumps forward to the next blank line. o opens a new line under it.",
+    "techniques": [
+      {
+        "id": "next-paragraph",
+        "label": "Next paragraph",
+        "pattern": "\\}",
+        "example": "} - jump to the next blank line"
+      }
+    ]
+  },
+  {
+    "id": "ladder-14-06",
+    "title": "Line number, then delete",
+    "description": "Delete line 9.",
+    "category": "ladder-14-jumps",
+    "difficulty": "hard",
+    "startText": "step 1\nstep 2\nstep 3\nstep 4\nstep 5\nstep 6\nstep 7\nstep 8\nold step\nstep 9\nstep 10",
+    "endText": "step 1\nstep 2\nstep 3\nstep 4\nstep 5\nstep 6\nstep 7\nstep 8\nstep 9\nstep 10",
+    "parKeystrokes": 4,
+    "parSolution": "9Gdd",
+    "hint": "9G jumps to line 9 (read the number from the gutter), then dd. 8jdd is the same length - nG is handy when you know the line number but not how far away it is.",
+    "techniques": [
+      {
+        "id": "go-to-line",
+        "label": "Go to line",
+        "pattern": "9G",
+        "example": "9G - jump to line 9"
+      }
+    ]
+  }
+]

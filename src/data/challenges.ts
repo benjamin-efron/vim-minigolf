@@ -1,4 +1,5 @@
 import type { Challenge } from '../types'
+import { ladderCategories } from './categories'
 
 const modules = import.meta.glob('./challenges/*.json', { eager: true }) as Record<
   string,
@@ -7,7 +8,7 @@ const modules = import.meta.glob('./challenges/*.json', { eager: true }) as Reco
 
 export const builtInChallenges: Challenge[] = Object.values(modules)
   .flatMap((mod) => mod.default)
-  .sort((a, b) => a.id.localeCompare(b.id))
+  .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
 
 const CUSTOM_KEY = 'vim-minigolf:custom-challenges'
 
@@ -47,6 +48,11 @@ export function getChallenge(id: string): Challenge | undefined {
 
 export function getChallengesByCategory(categoryId: string): Challenge[] {
   return getAllChallenges().filter((c) => c.category === categoryId)
+}
+
+/** Every ladder level in order: stage 1 level 1, stage 1 level 2, ... stage 2 level 1, ... */
+export function getLadderChallenges(): Challenge[] {
+  return ladderCategories.flatMap((stage) => getChallengesByCategory(stage.id))
 }
 
 export function validateChallenge(value: unknown): value is Challenge {
