@@ -1,10 +1,13 @@
-import { readFileSync, mkdirSync } from 'node:fs'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 
 /**
- * Takes one full-page screenshot per screen, per project (desktop and mobile), into
- * SCREENSHOT_DIR (default ./screenshots). The PR workflow posts them on the pull request.
+ * Takes one full-page desktop screenshot per screen into SCREENSHOT_DIR (default
+ * ./screenshots). The PR workflow posts them on the pull request.
+ *
+ * When a screen fails, it writes <name>.failed.png (the page as it was) and
+ * <name>.failed.txt (a short reason) instead, so the PR comment can say what went wrong.
  *
  * To add a screen, add an entry to `screens`. Its name becomes the file name, so keep
  * names stable: the PR comment compares files by name against the base branch.
@@ -96,26 +99,43 @@ async function typeVimKeys(page: Page, keys: string) {
 
 const outDir = process.env.SCREENSHOT_DIR ?? 'screenshots'
 
+const shot = (page: Page, file: string) =>
+  page.screenshot({ path: path.join(outDir, file), fullPage: true, animations: 'disabled', caret: 'hide' })
+
+// Playwright's error messages carry terminal colour codes; the PR comment wants plain text.
+// eslint-disable-next-line no-control-regex
+const stripAnsi = (text: string) => text.replace(/\u001b\[[0-9;]*m/g, '')
+
+/** The first few meaningful lines of an error, e.g. the failed assertion and what it expected. */
+function shortReason(err: unknown): string {
+  const message = stripAnsi(err instanceof Error ? err.message : String(err))
+  return message
+    .split('\n')
+    .map((line) => line.trimEnd())
+    .filter((line) => line.trim() && !line.trim().startsWith('Call log') && !line.trim().startsWith('- '))
+    .slice(0, 6)
+    .join('\n')
+}
+
 for (const screen of screens) {
-  test(screen.name, async ({ page }, testInfo) => {
+  test(screen.name, async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (err) => errors.push(err.message))
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text())
     })
-
-    await page.goto(screen.path)
-    await screen.ready(page)
-    if (screen.act) await screen.act(page)
-
     mkdirSync(outDir, { recursive: true })
-    await page.screenshot({
-      path: path.join(outDir, `${testInfo.project.name}-${screen.name}.png`),
-      fullPage: true,
-      animations: 'disabled',
-      caret: 'hide',
-    })
 
-    expect(errors, 'errors in the browser console').toEqual([])
+    try {
+      await page.goto(screen.path)
+      await screen.ready(page)
+      if (screen.act) await screen.act(page)
+      await shot(page, `${screen.name}.png`)
+      expect(errors, 'errors in the browser console').toEqual([])
+    } catch (err) {
+      writeFileSync(path.join(outDir, `${screen.name}.failed.txt`), shortReason(err) + '\n')
+      await shot(page, `${screen.name}.failed.png`).catch(() => {})
+      throw err
+    }
   })
 }

@@ -48,16 +48,16 @@ Levels live in `src/data/challenges/*.json`. Ladder stages are listed in
 
 ## PR screenshots
 
-Every pull request gets a comment with screenshots of the app, taken by Playwright on a desktop
-and a phone-sized screen. The workflow (`.github/workflows/pr-screenshots.yml`) screenshots both
+Every pull request gets a comment with desktop screenshots of the app, taken by Playwright. The workflow (`.github/workflows/pr-screenshots.yml`) screenshots both
 the PR and its base branch and compares them file by file: changed and new screens are shown first,
 with the old version under "Before", and unchanged ones are folded away. The comment is updated on
 every push, so there is only ever one.
 
 - The screens are listed in `e2e/screenshots.spec.ts`. Add an entry there to cover a new page or
   state; its `name` becomes the file name that the comparison matches on.
-- Each screen also fails the run if the page logs a console error, so a blank or crashing page
-  shows up as a red check, not just a bad picture.
+- A screen fails if it can't reach its state or the page logs a console error. The comment then
+  lists that screen first, with the reason and a screenshot of the page as it was, and the check
+  goes red.
 - Images are pushed to the `pr-screenshots` branch (one `pr-N` folder per open PR, removed when the
   PR closes) so the comment can show them inline, including in the GitHub mobile app. They're also
   attached to each workflow run as an artifact.

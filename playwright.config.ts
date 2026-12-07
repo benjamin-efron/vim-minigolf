@@ -15,10 +15,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${port}`,
   },
-  projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
-  ],
+  // Desktop only: Vim Mini Golf needs a physical keyboard, so phone layouts aren't a target.
+  projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } }],
   // Serves an already-built app (run `npm run build` first), so screenshots show the
   // production bundle rather than the dev server.
   webServer: {

@@ -118,8 +118,6 @@ jobs:
 
       - name: Write the comment
         if: github.event.pull_request.head.repo.full_name == github.repository && hashFiles('screenshots/head/*.png') != ''
-        env:
-          CAPTURE_OUTCOME: ${{ steps.capture.outcome }}
         run: >-
           node scripts/screenshot-comment.mjs screenshots/head screenshots/base
           "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/pr-screenshots/pr-${PR_NUMBER}/${HEAD_SHA}"
@@ -146,7 +144,7 @@ jobs:
       - name: Fail if the PR's screenshots failed
         if: steps.capture.outcome != 'success'
         run: |
-          echo "Some screens failed to capture or logged browser errors. See the 'Screenshot the PR' step."
+          echo "::error::Some screens failed. The PR comment lists each one with its reason and a screenshot of the page."
           exit 1
 
   # Drops a closed or merged PR's images from the pr-screenshots branch. Its comment
