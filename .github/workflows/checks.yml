@@ -1,0 +1,82 @@
+name: Checks
+
+# Runs on every pull request (and on main after a merge). Each check is its own job, so the
+# PR's checks list shows exactly which one failed. Failures are also posted as annotations on
+# the offending line in "Files changed", and each job writes a short summary on its run page.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    name: Types and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # setup-node turns tsc's error lines into annotations on the PR.
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Production build
+        run: npx vite build
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: oxlint
+        run: npx oxlint --format github
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # In GitHub Actions, Vitest annotates failing tests and writes a job summary on its own.
+      - name: Vitest
+        run: npm test
+
+  levels:
+    name: Level check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Vim for the cross-check
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq vim-nox
+      # Replays every level's par solution in the app's own editor engine (errors fail the
+      # job) and in real Vim (differences are warnings, since codemirror-vim has known gaps).
+      - name: Validate levels
+        run: npm run validate -- --vim

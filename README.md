@@ -7,6 +7,8 @@ progress is saved in localStorage.
 ```sh
 npm install
 npm run dev        # play locally
+npm run check      # everything CI checks: types, lint, unit tests, levels
+npm test           # unit tests (Vitest); npm run test:watch to rerun on save
 npm run validate   # check every level (add -- --vim to cross-check in real Vim)
 npm run build      # typecheck + production build
 npm run screenshots  # screenshot the built app with Playwright (needs `npx playwright install chromium` once)
@@ -18,6 +20,20 @@ npm run screenshots  # screenshot the built app with Playwright (needs `npx play
   Each level is a short rep. The home page's Continue button picks up at your first unsolved level.
 - **Courses**: longer, realistic edits that combine several skills.
 - **Drills**: the original short warm-ups by topic.
+
+## Checks on every pull request
+
+`.github/workflows/checks.yml` runs four jobs on each PR, each shown as its own check:
+
+- **Types and build**: `tsc -b`, then a production build.
+- **Lint**: oxlint.
+- **Unit tests**: Vitest. Tests sit next to the code they cover (`src/**/*.test.ts(x)`,
+  `scripts/*.test.mjs`) and run in jsdom, so they can render pages and drive the real editor.
+- **Level check**: `npm run validate -- --vim` (see below).
+
+Failures show up as annotations on the offending line in the PR's "Files changed" tab, and
+each job's run page has a short summary. Browser screenshots are a separate workflow
+(`pr-screenshots.yml`).
 
 ## Adding levels
 
@@ -42,7 +58,10 @@ Levels live in `src/data/challenges/*.json`. Ladder stages are listed in
 
 - `parSolution` is written in Vim key notation (`<Esc>`, `<CR>`, `<C-v>`, ...). A level is won the
   moment the text matches, so a solution never ends with `<Esc>` unless the text only changes on it.
-- `npm run validate` replays every `parSolution` in the same editor engine the app uses (headless,
+- `npm run validate` checks every file against the rules in `scripts/level-checks.mjs`
+  (required fields, unique ids, a level's `category` matches its file name, ladder ids numbered
+  `ladder-NN-MM` in order, ladder levels have a `parSolution`, hint and technique, every stage
+  in `ladder.json` has a file) and replays every `parSolution` in the same editor engine the app uses (headless,
   through jsdom) and fails if it doesn't reach `endText` in exactly `parKeystrokes` keys.
 - `techniques[].pattern` is a regex tested against the player's keys, for the post-solve checklist.
 

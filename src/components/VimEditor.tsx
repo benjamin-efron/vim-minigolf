@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import CodeMirror from '@uiw/react-codemirror'
 import type { EditorView } from '@codemirror/view'
 import { vim } from '@replit/codemirror-vim'
+import { IGNORED_KEYS, normalizeKey } from '../editor/keyNotation'
 
 export interface EditorStats {
   keystrokes: number
@@ -13,29 +14,6 @@ interface VimEditorProps {
   startText: string
   endText: string
   onWin: (stats: EditorStats) => void
-}
-
-// Keys that don't themselves represent a "press" a golfer is trying to minimize -
-// they only matter in combination with the key that follows.
-const IGNORED_KEYS = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'AltGraph'])
-
-const NAMED_KEYS: Record<string, string> = {
-  Escape: '<Esc>',
-  Enter: '<CR>',
-  Backspace: '<BS>',
-  Tab: '<Tab>',
-  ArrowUp: '<Up>',
-  ArrowDown: '<Down>',
-  ArrowLeft: '<Left>',
-  ArrowRight: '<Right>',
-  ' ': '<Space>',
-}
-
-/** Renders a keydown event in vim's own notation, e.g. "g", "$", "<Esc>", "<C-a>". */
-function normalizeKey(e: KeyboardEvent): string {
-  const base = NAMED_KEYS[e.key] ?? (e.key.length === 1 ? e.key : `<${e.key}>`)
-  if (e.ctrlKey && e.key.length === 1) return `<C-${e.key}>`
-  return base
 }
 
 export default function VimEditor({ startText, endText, onWin }: VimEditorProps) {

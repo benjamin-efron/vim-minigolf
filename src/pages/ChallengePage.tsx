@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { categories } from '../data/categories'
-import { getChallenge, getChallengesByCategory, getLadderChallenges } from '../data/challenges'
+import { getChallenge, getChallengesByCategory, getNextChallenge } from '../data/challenges'
 import { recordScore, getBestScore } from '../data/progress'
 import { evaluateTechniques, findInefficiencies, type Inefficiency, type TechniqueResult } from '../data/analysis'
 import { recordAnalysis } from '../data/techniqueResults'
@@ -41,13 +41,9 @@ export default function ChallengePage() {
 
   const isLadder = category?.kind === 'ladder'
   const positionInCategory = siblings.findIndex((c) => c.id === challenge.id)
-  // On the ladder, "next" runs straight on into the next stage.
-  const sequence = isLadder ? getLadderChallenges() : siblings
-  const nextChallenge = (() => {
-    const idx = sequence.findIndex((c) => c.id === challenge.id)
-    return idx >= 0 && idx < sequence.length - 1 ? sequence[idx + 1] : undefined
-  })()
-  const nextStartsNewStage = isLadder && nextChallenge !== undefined && nextChallenge.category !== challenge.category
+  const next = getNextChallenge(challenge)
+  const nextChallenge = next?.challenge
+  const nextStartsNewStage = next?.startsNewStage ?? false
   const isLastInCourse = !nextChallenge && category?.kind === 'course'
 
   function handleWin(stats: EditorStats) {
