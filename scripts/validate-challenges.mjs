@@ -9,64 +9,28 @@
 // when the text first matches the target after exactly `parKeystrokes` keypresses -
 // the app counts a win the moment the text matches, so a solution never needs a
 // trailing <Esc>.
-import { readdirSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
+//
+// The rules themselves live in level-checks.mjs. Inside GitHub Actions each problem is also
+// printed as an annotation, so it shows on the level's line in the PR's "Files changed" tab.
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { simulate, tokenize } from './cm-vim-sim.mjs'
+import { CHALLENGE_DIR, checkReplay, checkStructure, lineOfId, loadCategoryIds, loadLevelFiles } from './level-checks.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const challengeDir = join(root, 'src/data/challenges')
 const withVim = process.argv.includes('--vim')
+const inGitHub = process.env.GITHUB_ACTIONS === 'true'
 
-const errors = []
-const warnings = []
-const err = (id, msg) => errors.push(`${id}: ${msg}`)
-const warn = (id, msg) => warnings.push(`${id}: ${msg}`)
-
-// Category ids: the original categories in categories.ts, plus the ladder stages.
-const categoriesSrc = readFileSync(join(root, 'src/data/categories.ts'), 'utf8')
-const categoryIds = new Set([...categoriesSrc.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]))
 const ladder = JSON.parse(readFileSync(join(root, 'src/data/ladder.json'), 'utf8'))
-for (const stage of ladder) categoryIds.add(stage.id)
+const categoryIds = loadCategoryIds(root, ladder)
+const { files, problems: fileProblems } = loadLevelFiles(root)
+const fileText = new Map(files.map((f) => [f.name, f.text]))
 
-const challenges = []
-for (const file of readdirSync(challengeDir).filter((f) => f.endsWith('.json')).sort()) {
-  let data
-  try {
-    data = JSON.parse(readFileSync(join(challengeDir, file), 'utf8'))
-  } catch (e) {
-    err(file, `invalid JSON (${e.message})`)
-    continue
-  }
-  if (!Array.isArray(data)) {
-    err(file, 'top level must be an array')
-    continue
-  }
-  for (const c of data) challenges.push({ ...c, _file: file })
-}
-
-const seen = new Set()
-for (const c of challenges) {
-  const id = c.id ?? `(missing id in ${c._file})`
-  for (const field of ['id', 'title', 'description', 'category', 'startText', 'endText']) {
-    if (typeof c[field] !== 'string') err(id, `"${field}" must be a string`)
-  }
-  if (!['easy', 'medium', 'hard'].includes(c.difficulty)) err(id, 'difficulty must be easy, medium or hard')
-  if (!Number.isInteger(c.parKeystrokes) || c.parKeystrokes < 1) err(id, 'parKeystrokes must be a positive integer')
-  if (seen.has(c.id)) err(id, 'duplicate id')
-  seen.add(c.id)
-  if (!categoryIds.has(c.category)) err(id, `unknown category "${c.category}"`)
-  if (c.startText === c.endText) err(id, 'startText and endText are identical')
-  for (const t of c.techniques ?? []) {
-    try {
-      new RegExp(t.pattern)
-    } catch {
-      err(id, `technique "${t.id}" has an invalid regex`)
-    }
-  }
-}
+const errors = [...fileProblems, ...checkStructure(files, ladder, categoryIds)]
+const warnings = []
 
 function runVim(startText, keys) {
   const dir = mkdtempSync(join(tmpdir(), 'vmg-'))
@@ -104,47 +68,71 @@ function runVim(startText, keys) {
 }
 
 const hasVim = withVim && spawnSync('vim', ['--version'], { stdio: 'ignore' }).status === 0
-if (withVim && !hasVim) warnings.push('--vim given but vim was not found; skipping the Vim cross-check')
+if (withVim && !hasVim) warnings.push({ id: 'vim', file: null, message: '--vim given but vim was not found; skipping the Vim cross-check' })
 
 let replayed = 0
 let withoutSolution = 0
-for (const c of challenges) {
-  if (typeof c.parSolution !== 'string') {
-    withoutSolution++
-    continue
-  }
-  replayed++
-  const tokens = tokenize(c.parSolution)
-  const { states, errors: simErrors } = simulate(c.startText, c.parSolution)
-  for (const e of simErrors) err(c.id, `replay: ${e}`)
-  const firstMatch = states.indexOf(c.endText)
-  if (firstMatch === -1) {
-    err(c.id, `parSolution does not produce endText in the editor (got ${JSON.stringify(states.at(-1))})`)
-  } else if (firstMatch + 1 !== c.parKeystrokes) {
-    err(c.id, `parSolution reaches the target in ${firstMatch + 1} keystrokes but par is ${c.parKeystrokes}`)
-  } else if (firstMatch + 1 !== tokens.length) {
-    err(c.id, `parSolution has ${tokens.length - firstMatch - 1} extra keys after the target is reached`)
-  }
-  const joined = tokens.join('')
-  for (const t of c.techniques ?? []) {
-    try {
-      if (!new RegExp(t.pattern).test(joined)) warn(c.id, `par solution doesn't use its own technique "${t.id}"`)
-    } catch {
-      /* reported above */
+for (const { name, levels } of files) {
+  for (const c of levels) {
+    if (typeof c.parSolution !== 'string' || typeof c.startText !== 'string') {
+      withoutSolution++
+      continue
     }
-  }
-  if (hasVim) {
-    const v = runVim(c.startText, c.parSolution)
-    if (v.error) warn(c.id, `vim: ${v.error}`)
-    else if (v.text !== c.endText) warn(c.id, `real Vim ends with ${JSON.stringify(v.text)} instead of the target`)
+    replayed++
+    const result = checkReplay(c, simulate, tokenize)
+    for (const message of result.errors) errors.push({ id: c.id, file: name, message })
+    for (const message of result.warnings) warnings.push({ id: c.id, file: name, message })
+    if (hasVim) {
+      const v = runVim(c.startText, c.parSolution)
+      if (v.error) warnings.push({ id: c.id, file: name, message: `vim: ${v.error}` })
+      else if (v.text !== c.endText) warnings.push({ id: c.id, file: name, message: `real Vim ends with ${JSON.stringify(v.text)} instead of the target` })
+    }
   }
 }
 
-for (const w of warnings) console.warn(`warning  ${w}`)
-for (const e of errors) console.error(`error    ${e}`)
-console.log(
-  `${challenges.length} challenges checked, ${replayed} par solutions replayed` +
-    (hasVim ? ' (and cross-checked in Vim)' : '') +
-    `, ${withoutSolution} without a par solution. ${errors.length} errors, ${warnings.length} warnings.`,
-)
+function location(p) {
+  if (!p.file) return null
+  const path = p.file === 'ladder.json' ? 'src/data/ladder.json' : `${CHALLENGE_DIR}/${p.file}`
+  const text = p.file === 'ladder.json' ? readFileSync(join(root, path), 'utf8') : fileText.get(p.file)
+  return { path, line: text ? lineOfId(text, p.id) : 1 }
+}
+
+// GitHub workflow commands need %, CR and LF escaped.
+const esc = (s) => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+
+function report(kind, p) {
+  const loc = location(p)
+  const where = loc ? ` (${loc.path}:${loc.line})` : ''
+  const line = `${kind === 'error' ? 'error  ' : 'warning'}  ${p.id}${where}: ${p.message}`
+  if (kind === 'error') console.error(line)
+  else console.warn(line)
+  if (inGitHub) {
+    const props = loc ? `file=${loc.path},line=${loc.line},title=${esc(p.id)}` : `title=${esc(p.id)}`
+    console.log(`::${kind} ${props}::${esc(p.message)}`)
+  }
+}
+
+for (const w of warnings) report('warning', w)
+for (const e of errors) report('error', e)
+const total = files.reduce((n, f) => n + f.levels.length, 0)
+const summary =
+  `${total} levels checked, ${replayed} par solutions replayed` +
+  (hasVim ? ' (and cross-checked in Vim)' : '') +
+  `, ${withoutSolution} without a par solution. ${errors.length} errors, ${warnings.length} warnings.`
+console.log(summary)
+
+if (inGitHub && process.env.GITHUB_STEP_SUMMARY) {
+  const rows = [...errors.map((e) => ['❌', e]), ...warnings.map((w) => ['⚠️', w])]
+  const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
+  let md = `## Level check\n\n${errors.length ? '❌' : '✅'} ${summary}\n`
+  if (rows.length) {
+    md += '\n| | Level | File | Problem |\n|---|---|---|---|\n'
+    for (const [icon, p] of rows) {
+      const loc = location(p)
+      md += `| ${icon} | \`${cell(p.id)}\` | ${loc ? `${loc.path}:${loc.line}` : ''} | ${cell(p.message)} |\n`
+    }
+  }
+  writeFileSync(process.env.GITHUB_STEP_SUMMARY, md, { flag: 'a' })
+}
+
 process.exit(errors.length ? 1 : 0)

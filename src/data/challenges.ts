@@ -55,6 +55,25 @@ export function getLadderChallenges(): Challenge[] {
   return ladderCategories.flatMap((stage) => getChallengesByCategory(stage.id))
 }
 
+export interface NextChallenge {
+  challenge: Challenge
+  /** True on the ladder when the next level is the first of the following stage. */
+  startsNewStage: boolean
+}
+
+/**
+ * The level a player goes to after this one. Inside a course or drill that's the next one in
+ * the same category; on the ladder it runs straight on into the next stage.
+ */
+export function getNextChallenge(challenge: Challenge): NextChallenge | undefined {
+  const isLadder = ladderCategories.some((stage) => stage.id === challenge.category)
+  const sequence = isLadder ? getLadderChallenges() : getChallengesByCategory(challenge.category)
+  const idx = sequence.findIndex((c) => c.id === challenge.id)
+  const next = idx >= 0 ? sequence[idx + 1] : undefined
+  if (!next) return undefined
+  return { challenge: next, startsNewStage: isLadder && next.category !== challenge.category }
+}
+
 export function validateChallenge(value: unknown): value is Challenge {
   if (typeof value !== 'object' || value === null) return false
   const c = value as Record<string, unknown>
