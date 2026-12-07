@@ -14,6 +14,7 @@ interface Level {
   id: string
   title: string
   category: string
+  endText: string
   parSolution?: string
 }
 
@@ -51,8 +52,12 @@ const screens: Screen[] = [
     path: `/challenge/${ladderLevel.id}`,
     ready: heading(ladderLevel.title),
     act: async (page) => {
-      await page.locator('.cm-content').click()
+      // Focus rather than click: a click would move the cursor to wherever it landed,
+      // and the par solution assumes the level's starting cursor position.
+      const editor = page.locator('.cm-content')
+      await editor.focus()
       await typeVimKeys(page, ladderLevel.parSolution ?? '')
+      await expect(editor, 'editor text after replaying the par solution').toHaveText(ladderLevel.endText)
       await expect(page.locator('.win-banner')).toBeVisible()
     },
   },
